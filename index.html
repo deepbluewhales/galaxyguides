@@ -120,6 +120,19 @@ main{max-width:1100px;width:calc(100% - 2*max(4vw,16px));margin:auto;padding:18p
 .card em{font-style:normal;font-size:15px;font-weight:700;color:var(--blue);background:var(--blue2);border-radius:8px;padding:1px 8px;display:inline-block;margin-bottom:4px}
 .card:hover{border-color:var(--blue)}
 .list{align-items:start}
+/* 자주 찾는 메뉴 */
+.favs{margin:0 0 16px}
+.favs h2{display:flex;align-items:center;gap:6px;font-size:calc(21px*var(--z));margin:0 0 2px}
+.favs h2 svg{width:1.2em;height:1.2em;color:#f5a400;fill:#f5a400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 16px 6px 6px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:calc(18px*var(--z));line-height:1.25;text-align:left}
+.chip .ic{width:40px;height:40px;flex:none}
+.chip:hover{border-color:var(--blue)}
+.fav-help{margin:0 0 10px;font-size:calc(16px*var(--z));color:var(--sub)}
+.star{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:16px;border-radius:16px;border:2px solid #f5a400;background:var(--card);font-weight:900;font-size:calc(19px*var(--z))}
+.star svg{width:28px;height:28px;color:#f5a400;flex:none}
+.star[aria-pressed=true]{background:light-dark(#fff3cf,#3a3014)}
+.star[aria-pressed=true] svg{fill:#f5a400}
 .acc-btn{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:center;gap:0;color:var(--blue);font-weight:900;font-size:15px;line-height:1.1;padding-left:6px}
 .acc-btn svg{width:30px;height:30px;transition:transform .2s}
 .acc [aria-expanded=true]{border-color:var(--blue);background:var(--blue2)}
@@ -307,9 +320,6 @@ const Q=[
 {id:'edit',n:'아이콘 추가·순서 바꾸기',ic:'pencil',s:'빠른 설정창에 없는 아이콘을 꺼내 와요.',d:'이 안내서에 있는 아이콘이 내 휴대폰 빠른 설정창에 안 보이면, 숨겨져 있을 수 있어요.',st:[OPEN,'오른쪽 위 연필(편집) 모양을 눌러요.','아래쪽 \'사용 가능한 버튼\'에서 원하는 아이콘을 길게 눌러 위로 끌어 올려요.','\'완료\'를 눌러요.'],t:'자주 쓰는 손전등·글자 크기 같은 아이콘을 앞쪽에 두면 편해요.',k:'편집 추가 없어요 안보여 순서 연필'}
 ];
 const S=[
-{g:'부모님이 자주 찾는 것',id:'fontsize',n:'글자 크기 키우기',ic:'text',c:'#f08a00',sub:'디스플레이 › 글자 크기와 스타일',s:'휴대폰 전체 글자를 크게 해요.',d:'문자·카카오톡·메뉴 글자가 작아 잘 안 보일 때 크게 바꿔요.',st:[SET,'\'디스플레이\'를 눌러요.','\'글자 크기와 스타일\'을 눌러요.','아래쪽 막대를 오른쪽으로 밀어 글자를 크게 해요. 위에서 바로 미리 보여요.'],t:'화면의 그림·버튼까지 크게 하려면 같은 \'디스플레이\' 안의 \'화면 확대\'도 키워 보세요.',k:'글씨 크게 안보여 글자크기 폰트 확대'},
-{g:'부모님이 자주 찾는 것',id:'timeout',n:'화면 꺼지는 시간',ic:'timer',c:'#f08a00',sub:'디스플레이 › 화면 자동 꺼짐 시간',s:'가만히 있을 때 화면이 꺼지는 시간을 바꿔요.',d:'읽는 중에 화면이 너무 빨리 꺼지면 시간을 늘려요.',st:[SET,'\'디스플레이\'를 눌러요.','\'화면 자동 꺼짐 시간\'을 눌러요.','\'2분\'이나 \'5분\'처럼 원하는 시간을 골라요.'],t:'시간을 너무 길게 하면 배터리가 빨리 닳아요. 2분 정도를 권해요.',k:'화면 꺼짐 빨리꺼져 꺼지는시간 잠김'},
-{g:'부모님이 자주 찾는 것',id:'ringtone',n:'벨소리 바꾸기·크게',ic:'ring',c:'#f08a00',sub:'소리 및 진동 › 벨소리 / 음량',s:'전화 벨소리 종류와 크기를 바꿔요.',d:'전화 오는 소리를 바꾸거나 더 크게 해요.',st:[SET,'\'소리 및 진동\'을 눌러요.','\'벨소리\'를 눌러 마음에 드는 소리를 골라요.','소리 크기는 \'음량\'을 눌러 \'벨소리\' 막대를 오른쪽으로 밀어요.'],t:'휴대폰 옆 볼륨 버튼을 누른 뒤 나오는 막대로도 크기를 바꿀 수 있어요.',k:'전화 소리 작아 벨소리 음량 볼륨 크게'},
 {g:'',id:'conn',n:'연결',ic:'wifi',c:'#3e8ef7',sub:'Wi-Fi · 블루투스 · SIM 관리',s:'와이파이, 블루투스, 비행기 탑승 모드, 데이터를 정해요.',d:'인터넷과 무선 연결에 관한 설정이 모두 모여 있어요. 빠른 설정창의 아이콘들을 더 자세히 바꾸는 곳이에요.',st:[SET,'맨 위 \'연결\'을 눌러요.','\'Wi-Fi\', \'블루투스\', \'비행기 탑승 모드\' 등을 눌러 켜거나 바꿔요.'],t:'와이파이 비밀번호를 다시 넣어야 할 때도 여기서 해요.',k:'와이파이 블루투스 데이터 유심 sim 비행기'},
 {g:'',id:'devices',n:'연결된 기기',ic:'devices',c:'#3e8ef7',sub:'Quick Share · Android Auto',s:'퀵 쉐어, 자동차, 다른 기기 연결을 정해요.',d:'사진 보내기(Quick Share), 자동차 연결(Android Auto), 갤럭시 워치·버즈 같은 기기 연결을 관리해요.',st:[SET,'\'연결된 기기\'를 눌러요.','필요한 항목을 눌러 켜거나 끄세요.'],t:'',k:'자동차 퀵쉐어 워치 이어폰 기기'},
 {g:'',id:'modes',n:'모드 및 루틴',ic:'modes',c:'#33b36b',sub:'모드 · 루틴',s:'수면·운전 같은 상황별 자동 설정을 만들어요.',d:'예를 들어 \'수면\' 모드를 켜면 밤에 자동으로 소리가 꺼지고 화면이 어두워지게 할 수 있어요.',st:[SET,'\'모드 및 루틴\'을 눌러요.','\'수면\', \'운전\' 같은 모드를 골라 시작 시간을 정해요.'],t:'처음에는 몰라도 괜찮은 기능이에요.',k:'수면 운전 자동 루틴'},
@@ -356,7 +366,7 @@ access:[
 sound2:[
 {id:'s-mode',n:'소리 모드',ic:'sound',sub:'소리 · 진동 · 무음',s:'전화가 올 때 소리를 낼지, 진동만 할지 정해요.',d:"'소리'는 벨이 울리고, '진동'은 떨리기만 하고, '무음'은 소리도 진동도 없어요.",st:["맨 위에서 '소리', '진동', '무음' 중 하나를 눌러요."],t:"전화가 와도 모르셨다면 '무음'이나 '진동'으로 되어 있는지 확인해 보세요.",k:'무음 진동 소리 전화 안울려 모드 매너'},
 {id:'s-vol',n:'음량',ic:'sound',sub:'벨소리 · 미디어 · 알림',s:'벨소리, 동영상, 알림 소리 크기를 따로 정해요.',d:'전화 벨소리, 유튜브 같은 동영상 소리, 문자 알림 소리 크기를 각각 바꿀 수 있어요.',st:["'음량'을 눌러요.","'벨소리', '미디어', '알림' 막대를 오른쪽으로 밀면 커져요."],t:'휴대폰 옆 음량 버튼을 누르면 나오는 막대로도 바꿀 수 있어요.',k:'소리 작아 크게 음량 볼륨 유튜브 동영상'},
-{id:'s-ring',n:'벨소리',ic:'ring',sub:'전화 올 때 나는 소리',s:'전화 벨소리를 바꿔요.',d:'여러 가지 소리 중에서 잘 들리는 벨소리를 골라요.',st:["'벨소리'를 눌러요.","소리를 하나씩 눌러 들어 보고 마음에 드는 것을 골라요. 고르면 바로 바뀌어요."],t:'높고 또렷한 소리가 멀리서도 잘 들려요.',k:'벨소리 전화 소리 바꾸기 노래'},
+{id:'s-ring',n:'벨소리',ic:'ring',sub:'전화 올 때 나는 소리',s:'전화 벨소리를 바꿔요.',d:'여러 가지 소리 중에서 잘 들리는 벨소리를 골라요.',st:["'벨소리'를 눌러요.","소리를 하나씩 눌러 들어 보고 마음에 드는 것을 골라요. 고르면 바로 바뀌어요."],t:"높고 또렷한 소리가 멀리서도 잘 들려요. 벨소리 크기는 '음량'에서 키워요.",k:'벨소리 전화 소리 바꾸기 노래'},
 {id:'s-vib',n:'진동 세기',ic:'vib',sub:'전화 · 알림 · 터치',s:'진동이 얼마나 세게 울릴지 정해요.',d:'진동이 약해서 전화를 놓친다면 더 세게 바꿔요.',st:["'진동 세기'를 눌러요.","'전화' 막대를 오른쪽으로 밀면 진동이 세져요."],t:'',k:'진동 약해 세게 떨림'}
 ],
 conn:[
@@ -450,17 +460,22 @@ function setPhone(){
     ${gItem(ico({ic:'swipe'}),'그림 안을 위아래로 밀어 보세요','휴대폰 그림 안을 손가락으로 밀면 아래쪽 메뉴도 다 볼 수 있어요.')}
     ${gItem(ico({ic:'tap'}),'궁금한 메뉴를 눌러 보세요','무엇인지, 어떻게 쓰는지 크게 알려 드려요.')}
     ${gItem('<span class="ic chev-ic" aria-hidden="true">›</span>','› 표시가 있는 메뉴는 안으로 들어가요','디스플레이, 접근성처럼 › 표시가 있는 메뉴를 누르면 실제 휴대폰처럼 안쪽 화면이 나와요.')}
-  </ul>
-  <h2>자주 찾는 메뉴</h2>
-  <div class="list">${S.filter(x=>x.g).map(x=>card(x)).join('')}</div></div></div>`;
+  </ul></div></div>`;
 }
+// 자주 찾는 메뉴: 기본 3개 + 설명 창의 별표로 넣고 빼기 (이 기기에만 저장)
+const FAV0=['d-font','d-timeout','s-ring'];
+let favIds=null;try{favIds=JSON.parse(localStorage.getItem('gfav'))}catch(e){}
+if(!Array.isArray(favIds))favIds=FAV0.slice();
+const saveFav=()=>{try{localStorage.setItem('gfav',JSON.stringify(favIds))}catch(e){}};
+const favs=()=>{const xs=favIds.map(id=>ALL.find(x=>x.id===id)).filter(Boolean);
+  return `<section class="favs" aria-labelledby="favT"><h2 id="favT">${svg('star')}자주 찾는 메뉴</h2><p class="fav-help">설명 창에서 <b>☆ 자주 찾는 메뉴에 넣기</b>를 누르면 여기에 들어와요.</p>${xs.length?`<div class="chips">${xs.map(x=>`<button class="chip" data-id="${x.id}">${ico(x)}<span>${x.n}</span></button>`).join('')}</div>`:''}</section>`};
 // 목록 보기: 안쪽 메뉴가 있는 항목은 눌러서 아래로 펼쳐요
 const acc=m=>{const on=st.open.has(m.id);return `<div class="acc">
   <button class="card" data-acc="${m.id}" aria-expanded="${on}" aria-controls="k-${m.id}">${ico(m,'off')}<div><b>${m.n}</b><span class="tx">${m.s}</span></div><span class="acc-btn"><span class="lbl">${on?'접기':'펼치기'}</span>${svg('down')}</span></button>
   <div class="kids" id="k-${m.id}" ${on?'':'hidden'}>${m.kids.map(k=>card(k)).join('')}</div></div>`};
 function list(arr){
   if(st.tab==='s'){
-    return `<div class="list"><h3 class="gtitle">자주 찾는 메뉴</h3>${arr.filter(x=>x.g).map(x=>card(x)).join('')}<h3 class="gtitle">설정 앱 메뉴 (위에서부터 순서대로)</h3>${arr.filter(x=>!x.g).map(x=>x.kids?acc(x):card(x)).join('')}</div>`;
+    return `<div class="list"><h3 class="gtitle">설정 앱 메뉴 (위에서부터 순서대로)</h3>${arr.map(x=>x.kids?acc(x):card(x)).join('')}</div>`;
   }
   return `<div class="list">${arr.map(x=>card(x)).join('')}</div>`;
 }
@@ -476,7 +491,7 @@ function render(){
     o.innerHTML=`<h2 style="font-size:calc(24px*var(--z));margin:18px 0 12px">‘${esc(st.q)}’ 찾은 결과 ${r.length}개</h2>`+(r.length?`<div class="list">${r.map(x=>card(x,1)).join('')}</div>`:`<div class="empty">찾는 기능이 없어요.<br>‘소리’, ‘글자’, ‘사진’, ‘인터넷’처럼 짧게 써 보세요.</div>`);
     return;
   }
-  o.innerHTML=st.view==='phone'?(st.tab==='q'?quickPhone():setPhone()):hint()+list(st.tab==='q'?Q:S);
+  o.innerHTML=(st.tab==='s'?favs():'')+(st.view==='phone'?(st.tab==='q'?quickPhone():setPhone()):hint()+list(st.tab==='q'?Q:S));
 }
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur=null,lastFocus=null;
@@ -485,14 +500,17 @@ function open(id){
   const x=ALL.find(y=>y.id===id);if(!x)return;cur=x;
   const arr=seq(x),i=arr.indexOf(x);
   $('#sheet').innerHTML=`<div class="sh-head">${ico(x)}<div><h2 id="shT">${x.n}</h2><p>${x.p?where(x):x.src==='q'?'빠른 설정창':'설정 앱'+(x.sub?' · '+x.sub:'')}</p></div></div>
+  ${x.src==='s'?`<button class="star" id="star" aria-pressed="false">${svg('star')}<span></span></button>`:''}
   <p class="what"><b>${x.s}</b><br>${x.d}</p>
   <h3>이렇게 해요</h3><ol class="steps">${x.st.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
   ${x.t?`<div class="tip"><b>알아 두세요</b>${x.t}</div>`:''}
   <div class="nav"><button id="pv" ${i<=0?'disabled':''}>‹ 이전</button><button class="close" id="cl">닫기</button><button id="nx" ${i>=arr.length-1?'disabled':''}>다음 ›</button></div>`;
   $('#ov').classList.add('on');$('#sheet').scrollTop=0;$('#cl').focus();
   $('#pv').onclick=()=>open(arr[i-1].id);$('#nx').onclick=()=>open(arr[i+1].id);$('#cl').onclick=close;
+  const sb=$('#star');if(sb){const paint=()=>{const on=favIds.includes(x.id);sb.setAttribute('aria-pressed',on);sb.querySelector('span').textContent=on?'자주 찾는 메뉴에서 빼기':'자주 찾는 메뉴에 넣기'};paint();
+    sb.onclick=()=>{favIds=favIds.includes(x.id)?favIds.filter(y=>y!==x.id):[...favIds,x.id];saveFav();paint();const f=$('#out .favs');if(f)f.outerHTML=favs()}}
 }
-function close(){$('#ov').classList.remove('on');if(lastFocus)lastFocus.focus()}
+function close(){$('#ov').classList.remove('on');if(lastFocus&&!lastFocus.isConnected&&cur)lastFocus=$(`#out [data-id="${cur.id}"]`);if(lastFocus)lastFocus.focus()}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&!$('#nx').disabled)$('#nx').click();if(e.key==='ArrowLeft'&&!$('#pv').disabled)$('#pv').click()});
 function go(id){st.scroll=$('.st')?$('.st').scrollTop:0;st.menu=id;render();$('.st').scrollTop=0;$('.back').focus({preventScroll:true})}
