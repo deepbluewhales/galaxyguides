@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부모님 갤럭시 안내서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 또박또박 — 부모님께 옆에서 하나씩 짚어 드리는 말투
+   IDEA: 손에 든 갤럭시 화면 그대로 — 똑같이 생긴 걸 눌러 보면 설명이 나오는 안내서
+   PICTURE: 빠른 설정창 / 설정 앱을 흉내 낸 휴대폰 화면이 첫 화면의 주인공
+   COLOUR and TYPE: 안내서의 노란 바탕 + 갤럭시 파랑, Noto Sans KR 굵게, 본문 20px부터
+   LAYOUT: 큰 글씨 도구 → 탭 → 휴대폰(또는 목록) → 눌렀을 때 큰 설명 창 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffbea,#14130f);--band:light-dark(#ffe383,#2b2512);--ink:light-dark(#1b1b1b,#f5f2e8);--sub:light-dark(#555,#bdb8a8);
+--card:light-dark(#ffffff,#211f19);--line:light-dark(#e9dfbf,#3a3628);--blue:#1565e8;--blue2:light-dark(#e3edff,#1b2a4a);--off:light-dark(#dcdcdc,#4a4a4a);--offink:light-dark(#333,#eee);--z:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 calc(20px*var(--z))/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid #ff9800;outline-offset:3px}
+header{background:var(--band);padding:22px max(4vw,16px) 18px}
+.top{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:calc(34px*var(--z));line-height:1.15;font-weight:900;text-wrap:balance}
+h1 small{display:block;font-size:.55em;font-weight:700;color:var(--sub);margin-top:4px}
+.zoom{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
+.zoom button{width:56px;height:56px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:900;line-height:1}
+.zoom button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.search{max-width:1100px;margin:16px auto 0;position:relative}
+.search input{width:100%;height:64px;border-radius:18px;border:3px solid var(--ink);background:var(--card);padding:0 60px 0 58px;font-size:calc(21px*var(--z))}
+.search svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:28px;height:28px}
+.search .clear{position:absolute;right:8px;top:8px;width:48px;height:48px;border:0;border-radius:12px;background:var(--off);font-size:24px;display:none}
+main{max-width:1100px;width:calc(100% - 2*max(4vw,16px));margin:auto;padding:20px 0 60px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs button{min-height:64px;border-radius:18px;border:3px solid var(--blue);background:var(--card);color:var(--blue);font-weight:900;font-size:calc(22px*var(--z))}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.views{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap;align-items:center}
+.views span{font-weight:700;color:var(--sub);margin-right:4px}
+.views button{min-height:50px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.views button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.hint{display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin:14px 0 20px}
+.hint .ic{flex:none;width:58px;height:58px}
+.hint b{color:var(--blue)}
+.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+.side h2{font-size:calc(26px*var(--z));margin:6px 0 10px;line-height:1.25}
+.side p{margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0 14px;font-weight:700}
+.legend i{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:-6px;margin-right:6px}
+/* 휴대폰 */
+.phone{width:100%;max-width:400px;margin:auto;border-radius:44px;background:#0e0e10;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.screen{border-radius:34px;overflow:hidden;background:#f2f3f7;color:#111;font-size:16px;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:14px;font-weight:700}
+.sbar .cam{width:12px;height:12px;border-radius:50%;background:#0e0e10}
+.qp{padding:8px 14px 18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px;font-size:22px;font-weight:700}
+.qtop small{font-size:13px;color:#666;display:block}
+.bright{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;border-radius:999px;padding:8px 14px;margin-bottom:14px;color:#111}
+.bright .bar{flex:1;height:14px;border-radius:9px;background:linear-gradient(90deg,#1565e8 62%,#d9dbe2 62%)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px;background:#fff;border-radius:26px;padding:16px 8px}
+.tile{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px;color:#111;font-size:12.5px;line-height:1.2;font-weight:700;border-radius:14px}
+.tile .ic{width:54px;height:54px}
+.tile:hover .ic,.row:hover .ic{transform:scale(1.07)}
+.ic{display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;transition:transform .15s}
+.ic svg{width:58%;height:58%}
+.ic.off{background:#d9dbe2;color:#222}
+.tap{animation:pulse 2.2s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(21,101,232,.25)}}
+/* 설정 앱 */
+.st{padding:8px 14px 18px;height:640px;overflow-y:auto}
+.st h3{font-size:30px;margin:28px 8px 18px;font-weight:700}
+.prof{display:flex;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:14px;margin-bottom:12px}
+.prof .av{width:46px;height:46px;border-radius:50%;background:#c9d6ee}
+.grp{background:#fff;border-radius:22px;padding:4px 0;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 14px;color:#111}
+.row .ic{width:34px;height:34px;flex:none}
+.row b{display:block;font-size:16px}
+.row small{display:block;font-size:12.5px;color:#777;line-height:1.3;margin-top:1px}
+/* 목록 */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{display:flex;gap:16px;align-items:center;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px}
+.card .ic{width:calc(68px*var(--z));height:calc(68px*var(--z));flex:none}
+.card .ic.off{background:var(--blue)}
+.card b{display:block;font-size:calc(23px*var(--z));line-height:1.25}
+.card .tx{display:block;color:var(--sub);margin-top:4px}
+.card em{font-style:normal;font-size:15px;font-weight:700;color:var(--blue);background:var(--blue2);border-radius:8px;padding:1px 8px;display:inline-block;margin-bottom:4px}
+.card:hover{border-color:var(--blue)}
+.gtitle{grid-column:1/-1;font-size:calc(22px*var(--z));margin:14px 0 0}
+.empty{background:var(--card);border-radius:20px;padding:28px;text-align:center;border:2px dashed var(--line)}
+/* 설명 창 */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+.ov.on{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:min(720px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;border-radius:28px;padding:24px clamp(18px,4vw,34px) 20px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:760px){.ov{align-items:center}}
+.sh-head{display:flex;gap:18px;align-items:center}
+.sh-head .ic{width:calc(86px*var(--z));height:calc(86px*var(--z));flex:none}
+.sh-head h2{margin:0;font-size:calc(32px*var(--z));line-height:1.15}
+.sh-head p{margin:4px 0 0;color:var(--sub);font-weight:700}
+.sheet h3{font-size:calc(22px*var(--z));margin:22px 0 8px;color:var(--blue)}
+.sheet .what{font-size:calc(22px*var(--z));margin:16px 0 0}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:2px dashed var(--line)}
+.steps li:last-child{border:0}
+.steps li::before{content:counter(s);flex:none;width:calc(44px*var(--z));height:calc(44px*var(--z));border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+.tip{background:var(--band);border-radius:18px;padding:14px 18px;margin-top:16px}
+.tip b{display:block}
+.nav{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin-top:20px;position:sticky;bottom:-20px;background:var(--card);padding:10px 0 4px}
+.nav button{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-weight:900;font-size:calc(19px*var(--z))}
+.nav .close{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+footer{max-width:1100px;width:calc(100% - 2*max(4vw,16px));margin:auto;padding:0 0 40px;color:var(--sub);font-size:16px}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+@media(max-width:600px){h1{font-size:calc(27px*var(--z))}.zoom button{width:50px;height:50px}.tile{font-size:11.5px}.tile .ic{width:48px;height:48px}.hint{flex-direction:column;align-items:flex-start}.views span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>엄마 아빠를 위한 갤럭시 안내서<small>모르는 모양이 있으면 눌러 보세요. 크게 설명해 드려요.</small></h1>
+    <div class="zoom" role="group" aria-label="글자 크기">
+      <span>글자 크기</span>
+      <button data-z="1" style="font-size:18px">가</button>
+      <button data-z="1.18" style="font-size:24px">가</button>
+      <button data-z="1.36" style="font-size:30px">가</button>
+    </div>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input id="q" type="text" enterkeyhint="search" placeholder="찾고 싶은 말을 써 보세요 (예: 소리, 사진, 글자)" aria-label="기능 찾기">
+    <button class="clear" id="qx" aria-label="지우기">×</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-quick" aria-selected="true">빠른 설정창</button>
+    <button role="tab" id="t-set" aria-selected="false">설정 앱</button>
+  </div>
+  <div class="views" role="group" aria-label="보는 방법">
+    <span>보는 방법</span>
+    <button data-v="phone" aria-pressed="true">휴대폰 화면처럼</button>
+    <button data-v="list" aria-pressed="false">목록으로</button>
+  </div>
+  <div id="out"></div>
+</main>
+
+<footer>
+  갤럭시 기종과 소프트웨어(One UI) 버전에 따라 아이콘 모양·색·이름·위치가 조금 다를 수 있어요. 비슷하게 생긴 것을 찾아 보세요.
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+{
+const P={
+wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor"/>',
+bt:'<path d="M7 7l10 10-5 5V2l5 5L7 17"/>',
+sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12"/>',
+rotate:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.8a1.5 1.5 0 0 1 3 0V11"/>',
+plane:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="translate(0.5 0)"/>',
+torch:'<path d="M7 3h10v4l-3 4v10h-4V11L7 7zM7 7h10M12 14v2.5"/>',
+nfc:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M14 15.5v-3l3 3v-3"/>',
+data:'<path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/>',
+gps:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+hotspot:'<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/>',
+capture:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 16l3-4 2 2.5 2-2.5 3 4z"/>',
+smartview:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M8.5 11.5a5 5 0 0 1 7 0M10.5 14a2 2 0 0 1 3 0"/>',
+saver:'<rect x="7" y="4" width="10" height="17" rx="2"/><path d="M10 2h4M13 8l-3 5h4l-3 5"/>',
+dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+sync:'<path d="M20 11a8 8 0 0 0-14.5-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 4.5L20 15M20 20v-5h-5"/>',
+share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+dnd:'<path d="M18 16H5l1.5-2V10a5.5 5.5 0 0 1 9-4.2M10 19a2 2 0 0 0 4 0M3 3l18 18"/>',
+rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/>',
+trans:'<path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 7M9 5c0 3-2 6-6 8M13 21l4-9 4 9M14.5 18h5"/>',
+qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M14 20.5h1"/>',
+wbat:'<rect x="2.5" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M11.5 9.5l-3 3.5h4l-3 3.5M7 5a7 7 0 0 1 8 0"/>',
+dex:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><text x="12" y="13.3" font-size="6.5" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif">DeX</text>',
+multi:'<rect x="2" y="5" width="13" height="10" rx="1.5"/><path d="M1 18h15"/><rect x="17" y="8" width="5" height="11" rx="1.5"/><path d="M7 8l3 4h-2l1 2"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+devices:'<path d="M5 3h7a1 1 0 0 1 1 1v13H4V4a1 1 0 0 1 1-1zM15 9h5v11h-5zM3 20h11"/>',
+modes:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+bell:'<path d="M18 16H6l1.5-2V10a4.5 4.5 0 0 1 9 0v4zM10 19a2 2 0 0 0 4 0"/>',
+battery:'<rect x="7" y="4" width="10" height="17" rx="2"/><path d="M10 2h4M10 13h4M10 16.5h4"/>',
+wall:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M3 17l5-5 4 4 3-3 6 6"/>',
+theme:'<path d="M4 20c3 0 4-2 4-4a2.5 2.5 0 0 1 5 0c0 3-4 4-9 4zM11.5 13.5L20 4"/>',
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+sos:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',
+cloud:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
+g:'<text x="12" y="17" font-size="15" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif">G</text>',
+star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+leaf:'<path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l8-8"/>',
+care:'<path d="M4 16a8 8 0 1 1 16 0M12 16l4-5"/>',
+apps:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+general:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+access:'<circle cx="12" cy="4.5" r="1.6"/><path d="M5 8l7 1.5L19 8M12 9.5V14l-3 7M12 14l3 7"/>',
+update:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+text:'<text x="12" y="17.5" font-size="15" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif">가</text>',
+timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+ring:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+pencil:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
+swipe:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 8l3 3 3-3M9 13l3 3 3-3"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||''}</svg>`;
+const OPEN='빠른 설정창을 열어요. 화면 맨 위 가장자리에 손가락을 대고 아래로 쓸어내려요. (기존 방식은 두 번, 새 갤럭시는 오른쪽 위에서 한 번)';
+const SET='톱니바퀴 모양 \'설정\' 앱을 눌러 열어요. (빠른 설정창 오른쪽 위 톱니바퀴를 눌러도 돼요)';
+
+const Q=[
+{id:'wifi',n:'와이파이 (Wi-Fi)',ic:'wifi',on:1,s:'집이나 카페의 인터넷에 연결해요.',d:'와이파이에 연결되어 있으면 요금제의 휴대폰 데이터를 쓰지 않고 인터넷을 써요. 집에서는 항상 켜 두시면 좋아요.',st:[OPEN,'부채꼴 모양 아이콘을 한 번 누르면 켜지고(파란색), 다시 누르면 꺼져요(회색).','다른 곳에 연결하려면 아이콘 밑의 \'와이파이\' 글자를 누르거나 아이콘을 길게 눌러요.','목록에서 연결할 이름을 고르고 비밀번호를 넣은 뒤 \'연결\'을 눌러요.'],t:'집 와이파이 비밀번호는 보통 인터넷 공유기 옆면이나 바닥에 적혀 있어요.',k:'인터넷 무선 공유기 데이터 아끼기 카페'},
+{id:'bt',n:'블루투스',ic:'bt',on:1,s:'무선 이어폰·시계·자동차와 연결해요.',d:'선 없이 이어폰, 스마트워치, 자동차 스피커 같은 기기를 휴대폰과 이어 줘요. 쓰지 않을 때는 꺼 두어도 괜찮아요.',st:[OPEN,'B처럼 생긴 블루투스 아이콘을 눌러 켜요(파란색).','처음 연결할 때는 아이콘을 길게 눌러 목록을 열고, 이어폰·자동차 이름을 눌러요.','한 번 연결해 두면 다음부터는 켜기만 해도 저절로 연결돼요.'],t:'이어폰이 목록에 안 보이면 이어폰을 케이스에 넣었다 빼거나 이어폰의 연결 버튼을 길게 눌러 보세요.',k:'이어폰 워치 시계 자동차 무선 스피커 버즈'},
+{id:'sound',n:'소리 · 진동 · 무음',ic:'sound',on:1,s:'누를 때마다 소리 → 진동 → 무음으로 바뀌어요.',d:'전화가 왔을 때 소리가 날지, 떨리기만 할지, 조용할지 정해요. 아이콘 모양과 이름이 함께 바뀌어요.',st:[OPEN,'스피커 모양 아이콘을 한 번 누를 때마다 \'소리\' → \'진동\' → \'무음\' 순서로 바뀌어요.','아이콘 아래 이름을 보고 원하는 상태에서 멈추세요.'],t:'전화 소리가 안 들리면 제일 먼저 이 아이콘이 \'무음\'이나 \'진동\'인지 확인하세요. 휴대폰 옆 볼륨 버튼으로도 소리 크기를 키울 수 있어요.',k:'전화 벨소리 진동 무음 조용 매너모드 볼륨 안들려'},
+{id:'rotate',n:'자동 회전',ic:'rotate',on:1,s:'휴대폰을 옆으로 돌리면 화면도 가로로 돌아가요.',d:'켜져 있으면 휴대폰을 눕힐 때 화면도 같이 눕고, 꺼져 있으면 화면이 세로로 고정돼요. 꺼지면 이름이 \'세로\'로 바뀌는 기종도 있어요.',st:[OPEN,'둥근 화살표 아이콘을 누르면 \'자동 회전\'과 \'세로\' 고정이 번갈아 바뀌어요.'],t:'누워서 휴대폰을 볼 때 화면이 자꾸 돌아가 불편하면 꺼 두세요(세로).',k:'화면 돌아가 가로 세로 고정 동영상 크게'},
+{id:'plane',n:'비행기 탑승 모드',ic:'plane',s:'전화·문자·인터넷 통신을 잠시 모두 꺼요.',d:'비행기 안처럼 전파를 쓰면 안 되는 곳에서 켜요. 켜져 있으면 전화도 문자도 오지 않아요.',st:[OPEN,'비행기 모양 아이콘을 누르면 켜져요(파란색). 다시 누르면 꺼져요.'],t:'갑자기 전화·문자가 안 되면 이 아이콘이 실수로 켜져 있는지 꼭 확인하세요. 화면 맨 위에 작은 비행기 표시가 보이면 켜진 거예요.',k:'전화 안됨 문자 안옴 통신 끊김 비행기'},
+{id:'torch',n:'손전등',ic:'torch',s:'휴대폰 뒷면의 불을 켜요.',d:'어두운 곳에서 휴대폰 뒤 카메라 옆에 있는 불빛을 손전등처럼 써요.',st:[OPEN,'손전등 모양 아이콘을 한 번 누르면 불이 켜지고, 다시 누르면 꺼져요.'],t:'손전등을 오래 켜 두면 배터리가 빨리 닳아요. 다 쓰면 꼭 꺼 주세요.',k:'플래시 불빛 랜턴 어두울때'},
+{id:'nfc',n:'NFC (교통카드·결제)',ic:'nfc',on:1,s:'휴대폰으로 교통카드나 결제를 할 때 켜요.',d:'등록해 둔 교통카드나 삼성페이(삼성 월렛)를 쓸 때 필요해요. 휴대폰 뒷면을 단말기에 대면 찍혀요.',st:[OPEN,'카드 모양 \'NFC\' 아이콘을 눌러 켜요(파란색).','버스·지하철 단말기에 휴대폰 뒷면 가운데를 가까이 대요.'],t:'교통카드가 안 찍히면 NFC가 켜져 있는지, 휴대폰 케이스가 너무 두껍지 않은지 확인하세요.',k:'교통카드 버스 지하철 결제 삼성페이 월렛 카드'},
+{id:'data',n:'모바일 데이터',ic:'data',on:1,s:'와이파이가 없는 곳에서 인터넷을 써요.',d:'통신사 요금제에 들어 있는 데이터로 인터넷을 써요. 끄면 밖에서 카카오톡·인터넷이 안 돼요.',st:[OPEN,'위아래 화살표 모양 아이콘을 눌러 켜거나 꺼요.'],t:'밖에서 카카오톡이 안 보내지면 이 아이콘이 꺼져 있지 않은지 확인하세요. 요금제 데이터를 다 쓰면 느려질 수 있어요.',k:'인터넷 안됨 카톡 안됨 요금제 lte 5g 데이터'},
+{id:'gps',n:'위치 (GPS)',ic:'gps',on:1,s:'지도에서 내 위치를 찾거나 길 안내를 받을 때 켜요.',d:'휴대폰이 지금 어디 있는지 알아내는 기능이에요. 지도·내비게이션·택시 앱을 쓸 때 필요해요.',st:[OPEN,'풍선 핀 모양 \'위치\' 아이콘을 눌러 켜요(파란색).'],t:'지도에서 내 위치가 안 잡히면 위치가 켜져 있는지 보세요. 가족이 위치를 확인해 줄 때도 필요해요.',k:'지도 길찾기 내비 네비 택시 내위치 gps'},
+{id:'hotspot',n:'모바일 핫스팟',ic:'hotspot',s:'내 휴대폰 인터넷을 다른 기기와 나눠 써요.',d:'내 휴대폰이 와이파이 공유기처럼 되어 노트북이나 다른 휴대폰이 내 데이터로 인터넷을 써요.',st:[OPEN,'전파가 퍼지는 모양 \'모바일 핫스팟\' 아이콘을 눌러 켜요.','아이콘을 길게 누르면 다른 기기에 알려 줄 이름과 비밀번호가 보여요.'],t:'내 요금제 데이터가 사용되니 다 쓰면 꼭 끄세요.',k:'테더링 공유 노트북 인터넷 나눠쓰기'},
+{id:'capture',n:'화면 캡처',ic:'capture',s:'지금 보는 화면을 사진으로 찍어요.',d:'누르는 순간 화면이 그대로 사진으로 저장돼요. 저장된 사진은 \'갤러리\' 앱에서 볼 수 있어요.',st:[OPEN,'네모 테두리 안에 산 모양 아이콘을 누르면 바로 찍혀요. (켜고 끄는 버튼이 아니에요)','또는 휴대폰 옆의 전원 버튼과 소리 줄이기 버튼을 동시에 짧게 눌러도 돼요.'],t:'자녀에게 화면을 보여 주고 싶을 때 캡처해서 카카오톡으로 보내면 편해요.',k:'스크린샷 캡쳐 화면 저장 사진'},
+{id:'smartview',n:'스마트 뷰',ic:'smartview',s:'휴대폰 화면을 TV에 크게 띄워요.',d:'같은 와이파이에 연결된 스마트 TV에 휴대폰 화면을 그대로 보여 줘요. 사진·동영상을 크게 볼 때 좋아요.',st:[OPEN,'TV 모양 \'Smart View\' 아이콘을 눌러요.','목록에 나오는 우리 집 TV 이름을 고르고 \'지금 시작\'을 눌러요.','그만 보려면 다시 아이콘을 누르거나 화면의 연결 끊기를 눌러요.'],t:'연결 가능한 TV(스마트 TV)가 필요하고, TV와 휴대폰이 같은 와이파이에 있어야 해요.',k:'티비 tv 화면 크게 미러링'},
+{id:'saver',n:'절전 모드',ic:'saver',s:'배터리를 오래 쓰게 도와줘요.',d:'화면 밝기·움직임 등을 줄여 배터리를 아껴요. 대신 일부 기능이 느려지거나 꺼질 수 있어요.',st:[OPEN,'배터리 안에 번개 모양 아이콘을 눌러 켜요.','충전하고 나서 다시 눌러 끄면 원래대로 돌아와요.'],t:'외출했는데 배터리가 얼마 안 남았을 때 켜 두세요.',k:'배터리 아끼기 충전 오래 전원'},
+{id:'dark',n:'다크 모드',ic:'dark',s:'화면 바탕을 어둡게 바꿔요.',d:'흰 바탕이 검은 바탕으로 바뀌어요. 밤에 눈부심이 줄어요.',st:[OPEN,'초승달 모양 아이콘을 눌러 켜거나 꺼요.'],t:'갑자기 화면이 까맣게 바뀌었다면 다크 모드가 켜진 거예요. 다시 눌러 끄면 돼요.',k:'검은 화면 어둡게 바탕 까맣게 야간'},
+{id:'eye',n:'편안하게 화면 보기',ic:'eye',s:'화면을 따뜻한(누런) 색으로 바꿔요.',d:'눈을 피곤하게 하는 파란빛을 줄여 화면이 약간 누렇게 보여요. 밤에 쓰기 좋아요.',st:[OPEN,'눈 모양 아이콘을 눌러 켜거나 꺼요.'],t:'화면이 갑자기 누렇게 보이면 이 기능이 켜진 거예요.',k:'눈 피로 누렇게 노랗게 블루라이트 화면색'},
+{id:'sync',n:'동기화',ic:'sync',s:'연락처·일정 등을 다른 기기와 맞춰 줘요.',d:'구글·삼성 계정에 연락처, 일정, 사진 등을 자동으로 저장해 두어 휴대폰을 바꿔도 그대로 쓸 수 있게 해요.',st:[OPEN,'둥근 화살표 두 개 모양 \'동기화\' 아이콘을 눌러 켜요.'],t:'연락처를 잃어버리지 않도록 켜 두시는 것을 권해요.',k:'백업 연락처 저장 계정 일정'},
+{id:'qshare',n:'퀵 쉐어 (Quick Share)',ic:'share',s:'가까이 있는 기기로 사진·파일을 보내요.',d:'옆에 있는 가족의 갤럭시 휴대폰이나 태블릿으로 사진·동영상을 바로 보내요. 인터넷이 없어도 돼요.',st:[OPEN,'\'Quick Share\' 아이콘을 눌러 받을 수 있게 켜요.','보낼 때는 갤러리에서 사진을 고르고 아래 \'공유\' → \'Quick Share\'를 눌러요.','받을 사람의 이름을 고르면 보내져요.'],t:'받는 사람도 휴대폰 화면이 켜져 있어야 잘 보여요.',k:'사진 보내기 파일 전송 공유 퀵쉐어'},
+{id:'dnd',n:'방해 금지',ic:'dnd',s:'전화·알림 소리를 잠시 줄여요.',d:'자거나 모임 중일 때 전화·알림이 울리지 않게 해요. 미리 허용한 사람의 전화는 울릴 수 있어요.',st:[OPEN,'종에 줄이 그어진 아이콘을 눌러 켜요.','아이콘을 길게 누르면 시간과 허용할 사람을 정할 수 있어요.'],t:'전화가 와도 소리가 안 나면 방해 금지가 켜져 있는지 확인하세요. 화면 맨 위에 줄 그어진 동그라미 표시가 보이면 켜진 거예요.',k:'전화 안울림 조용 잠 수면 알림 끄기'},
+{id:'rec',n:'화면 녹화',ic:'rec',s:'휴대폰 화면을 동영상으로 찍어요.',d:'화면에서 일어나는 일을 그대로 동영상으로 저장해요. 끝나면 정지 버튼을 눌러요.',st:[OPEN,'동그라미 녹화 아이콘을 누르고 소리 설정을 고른 뒤 \'녹화 시작\'을 눌러요.','3초 뒤 녹화가 시작돼요. 끝나면 화면 구석의 네모 \'정지\' 버튼을 눌러요.','녹화된 영상은 갤러리에 저장돼요.'],t:'모르는 문제를 자녀에게 보여 줄 때 녹화해서 보내면 설명하기 쉬워요.',k:'동영상 녹화 화면 찍기'},
+{id:'trans',n:'통역',ic:'trans',s:'외국인과 대화할 때 서로의 말을 번역해 줘요.',d:'휴대폰을 가운데 두고 말하면 상대방 언어로 바꿔서 글자와 소리로 알려 줘요. (갤럭시 AI가 있는 기종)',st:[OPEN,'\'통역\' 아이콘을 눌러요.','위아래에 나와 상대방 언어를 고르고, 마이크 버튼을 누른 뒤 말해요.'],t:'처음 쓸 때 언어 파일을 내려받으라는 안내가 나올 수 있어요. 와이파이에서 받으세요.',k:'번역 외국어 영어 여행 외국인'},
+{id:'qr',n:'QR 코드 스캔',ic:'qr',s:'네모난 QR 코드를 비추면 연결된 화면이 열려요.',d:'식당 메뉴판, 안내문 등에 있는 네모 무늬(QR 코드)를 카메라로 비추면 해당 인터넷 주소가 열려요.',st:[OPEN,'네모 무늬 \'QR 코드 스캔\' 아이콘을 눌러요.','카메라가 켜지면 QR 코드가 화면 안에 들어오게 비춰요.','아래에 뜨는 주소나 버튼을 눌러요.'],t:'모르는 곳에 붙은 QR 코드는 가짜 사이트일 수 있어요. 열린 화면에서 개인정보나 카드번호를 넣지 마세요.',k:'큐알 qr 메뉴판 카메라 스캔'},
+{id:'wbat',n:'무선 배터리 공유',ic:'wbat',s:'다른 기기를 휴대폰 뒷면에 올려 충전해 줘요.',d:'내 휴대폰 배터리로 무선 이어폰·시계·다른 휴대폰을 충전해 줘요. (지원 기종만)',st:[OPEN,'\'무선 배터리 공유\' 아이콘을 눌러 켜요.','휴대폰을 엎어 놓고 충전할 기기를 뒷면 가운데에 올려요.'],t:'내 휴대폰 배터리가 줄어드니 꼭 필요할 때만 쓰세요.',k:'충전 이어폰 시계 배터리 나눠주기'},
+{id:'dex',n:'삼성 DeX',ic:'dex',s:'TV·모니터에 연결해 컴퓨터 같은 화면으로 써요.',d:'휴대폰을 큰 화면에 연결하면 컴퓨터처럼 창을 여러 개 띄워 쓸 수 있어요. (지원 기종만)',st:[OPEN,'\'DeX\' 아이콘을 눌러요.','연결할 TV나 모니터를 골라요.'],t:'평소에는 쓸 일이 거의 없는 기능이에요. 실수로 켜졌다면 다시 눌러 끄세요.',k:'덱스 컴퓨터 모니터 tv'},
+{id:'multi',n:'멀티 컨트롤',ic:'multi',s:'삼성 노트북·태블릿의 마우스·키보드로 휴대폰도 조작해요.',d:'같은 삼성 계정의 갤럭시 북(노트북)이나 태블릿과 연결해 마우스·키보드 하나로 함께 써요.',st:[OPEN,'\'멀티 컨트롤\' 아이콘을 눌러 켜요.','노트북 쪽에서도 멀티 컨트롤을 켜고 마우스를 화면 끝으로 옮겨요.'],t:'삼성 노트북·태블릿이 없다면 꺼 두셔도 돼요.',k:'노트북 마우스 키보드 태블릿'},
+{id:'bright',n:'밝기 조절',ic:'sun',s:'화면을 밝게 하거나 어둡게 해요.',d:'빠른 설정창의 긴 막대를 손가락으로 밀어 화면 밝기를 바꿔요. 오른쪽으로 밀면 밝아져요.',st:[OPEN,'해 모양이 있는 긴 막대를 찾아요.','막대 위에 손가락을 대고 오른쪽으로 밀면 밝아지고, 왼쪽으로 밀면 어두워져요.'],t:'밖에서 화면이 잘 안 보이면 밝게, 밤에는 조금 어둡게 하세요.',k:'밝게 어둡게 화면 안보여 눈부심'},
+{id:'edit',n:'아이콘 추가·순서 바꾸기',ic:'pencil',s:'빠른 설정창에 없는 아이콘을 꺼내 와요.',d:'이 안내서에 있는 아이콘이 내 휴대폰 빠른 설정창에 안 보이면, 숨겨져 있을 수 있어요.',st:[OPEN,'오른쪽 위 연필(편집) 모양을 눌러요.','아래쪽 \'사용 가능한 버튼\'에서 원하는 아이콘을 길게 눌러 위로 끌어 올려요.','\'완료\'를 눌러요.'],t:'자주 쓰는 손전등·글자 크기 같은 아이콘을 앞쪽에 두면 편해요.',k:'편집 추가 없어요 안보여 순서 연필'}
+];
+const S=[
+{g:'부모님이 자주 찾는 것',id:'fontsize',n:'글자 크기 키우기',ic:'text',c:'#f08a00',sub:'디스플레이 › 글자 크기와 스타일',s:'휴대폰 전체 글자를 크게 해요.',d:'문자·카카오톡·메뉴 글자가 작아 잘 안 보일 때 크게 바꿔요.',st:[SET,'\'디스플레이\'를 눌러요.','\'글자 크기와 스타일\'을 눌러요.','아래쪽 막대를 오른쪽으로 밀어 글자를 크게 해요. 위에서 바로 미리 보여요.'],t:'화면의 그림·버튼까지 크게 하려면 같은 \'디스플레이\' 안의 \'화면 확대\'도 키워 보세요.',k:'글씨 크게 안보여 글자크기 폰트 확대'},
+{g:'부모님이 자주 찾는 것',id:'timeout',n:'화면 꺼지는 시간',ic:'timer',c:'#f08a00',sub:'디스플레이 › 화면 자동 꺼짐 시간',s:'가만히 있을 때 화면이 꺼지는 시간을 바꿔요.',d:'읽는 중에 화면이 너무 빨리 꺼지면 시간을 늘려요.',st:[SET,'\'디스플레이\'를 눌러요.','\'화면 자동 꺼짐 시간\'을 눌러요.','\'2분\'이나 \'5분\'처럼 원하는 시간을 골라요.'],t:'시간을 너무 길게 하면 배터리가 빨리 닳아요. 2분 정도를 권해요.',k:'화면 꺼짐 빨리꺼져 꺼지는시간 잠김'},
+{g:'부모님이 자주 찾는 것',id:'ringtone',n:'벨소리 바꾸기·크게',ic:'ring',c:'#f08a00',sub:'소리 및 진동 › 벨소리 / 음량',s:'전화 벨소리 종류와 크기를 바꿔요.',d:'전화 오는 소리를 바꾸거나 더 크게 해요.',st:[SET,'\'소리 및 진동\'을 눌러요.','\'벨소리\'를 눌러 마음에 드는 소리를 골라요.','소리 크기는 \'음량\'을 눌러 \'벨소리\' 막대를 오른쪽으로 밀어요.'],t:'휴대폰 옆 볼륨 버튼을 누른 뒤 나오는 막대로도 크기를 바꿀 수 있어요.',k:'전화 소리 작아 벨소리 음량 볼륨 크게'},
+{g:'',id:'conn',n:'연결',ic:'wifi',c:'#3e8ef7',sub:'Wi-Fi · 블루투스 · SIM 관리',s:'와이파이, 블루투스, 비행기 탑승 모드, 데이터를 정해요.',d:'인터넷과 무선 연결에 관한 설정이 모두 모여 있어요. 빠른 설정창의 아이콘들을 더 자세히 바꾸는 곳이에요.',st:[SET,'맨 위 \'연결\'을 눌러요.','\'Wi-Fi\', \'블루투스\', \'비행기 탑승 모드\' 등을 눌러 켜거나 바꿔요.'],t:'와이파이 비밀번호를 다시 넣어야 할 때도 여기서 해요.',k:'와이파이 블루투스 데이터 유심 sim 비행기'},
+{g:'',id:'devices',n:'연결된 기기',ic:'devices',c:'#3e8ef7',sub:'Quick Share · Android Auto',s:'퀵 쉐어, 자동차, 다른 기기 연결을 정해요.',d:'사진 보내기(Quick Share), 자동차 연결(Android Auto), 갤럭시 워치·버즈 같은 기기 연결을 관리해요.',st:[SET,'\'연결된 기기\'를 눌러요.','필요한 항목을 눌러 켜거나 끄세요.'],t:'',k:'자동차 퀵쉐어 워치 이어폰 기기'},
+{g:'',id:'modes',n:'모드 및 루틴',ic:'modes',c:'#33b36b',sub:'모드 · 루틴',s:'수면·운전 같은 상황별 자동 설정을 만들어요.',d:'예를 들어 \'수면\' 모드를 켜면 밤에 자동으로 소리가 꺼지고 화면이 어두워지게 할 수 있어요.',st:[SET,'\'모드 및 루틴\'을 눌러요.','\'수면\', \'운전\' 같은 모드를 골라 시작 시간을 정해요.'],t:'처음에는 몰라도 괜찮은 기능이에요.',k:'수면 운전 자동 루틴'},
+{g:'',id:'sound2',n:'소리 및 진동',ic:'sound',c:'#7a5cf0',sub:'소리 모드 · 벨소리',s:'벨소리, 소리 크기, 진동을 바꿔요.',d:'전화 벨소리 종류, 소리 크기, 진동 세기, 키보드 누를 때 소리 등을 정해요.',st:[SET,'\'소리 및 진동\'을 눌러요.','\'벨소리\', \'음량\', \'진동\' 중 바꿀 것을 눌러요.'],t:'',k:'벨소리 음량 볼륨 진동 소리'},
+{g:'',id:'noti',n:'알림',ic:'bell',c:'#f05a5a',sub:'앱 알림 · 상태 표시줄',s:'어떤 앱이 알림을 보낼지 정해요.',d:'광고 알림이 너무 많이 오면 여기서 그 앱의 알림을 끌 수 있어요.',st:[SET,'\'알림\'을 눌러요.','\'앱 알림\'을 눌러 알림을 끄고 싶은 앱의 스위치를 꺼요.'],t:'카카오톡·문자·전화 알림은 끄지 마세요.',k:'광고 알림 끄기 시끄러움 띠링'},
+{g:'',id:'display',n:'디스플레이',ic:'sun',c:'#33b36b',sub:'밝기 · 편안하게 화면 보기 · 글자 크기',s:'화면 밝기, 글자 크기, 꺼지는 시간을 정해요.',d:'화면에 관한 설정이에요. 글자 크기, 화면 밝기, 다크 모드, 화면이 꺼지는 시간을 여기서 바꿔요.',st:[SET,'\'디스플레이\'를 눌러요.','\'밝기\', \'글자 크기와 스타일\', \'화면 자동 꺼짐 시간\' 등을 눌러 바꿔요.'],t:'부모님께 가장 쓸모 있는 메뉴예요.',k:'글자 밝기 화면 다크 꺼짐'},
+{g:'',id:'battery',n:'배터리',ic:'battery',c:'#33b36b',sub:'절전 모드 · 충전',s:'배터리 남은 양과 절전을 확인해요.',d:'배터리가 몇 % 남았는지, 어떤 앱이 배터리를 많이 쓰는지 볼 수 있어요.',st:[SET,'\'배터리\'를 눌러요.','\'절전 모드\'를 켜면 배터리를 오래 써요.'],t:'',k:'배터리 충전 절전 빨리 닳아'},
+{g:'',id:'wall',n:'배경화면 및 스타일',ic:'wall',c:'#ec4f9a',sub:'배경화면 · 색상 팔레트',s:'바탕화면 사진을 바꿔요.',d:'잠금화면과 홈 화면 뒤에 보이는 사진(배경화면)을 손주 사진 등으로 바꿀 수 있어요.',st:[SET,'\'배경화면 및 스타일\'을 눌러요.','\'배경화면 변경\'을 누르고 \'갤러리\'에서 사진을 골라요.','잠금화면·홈 화면 중 어디에 쓸지 고르고 \'완료\'를 눌러요.'],t:'',k:'바탕화면 배경 사진 손주 꾸미기'},
+{g:'',id:'theme',n:'테마',ic:'theme',c:'#ec4f9a',sub:'테마 · 아이콘',s:'휴대폰 전체 모양을 꾸며요.',d:'아이콘 모양, 색 등을 다른 디자인으로 바꿔요.',st:[SET,'\'테마\'를 눌러요.','마음에 드는 테마를 골라 적용해요.'],t:'테마를 바꾸면 아이콘 모양이 달라져 이 안내서와 다르게 보일 수 있어요.',k:'꾸미기 디자인 아이콘'},
+{g:'',id:'home',n:'홈 화면',ic:'home',c:'#3e8ef7',sub:'레이아웃 · 앱 아이콘 배지',s:'바탕화면에 앱이 놓이는 방식을 정해요.',d:'홈 화면 앱 개수(격자), 아이콘 위 숫자 표시 등을 정해요.',st:[SET,'\'홈 화면\'을 눌러요.','\'홈 화면 격자\'에서 4×5처럼 숫자가 작은 것을 고르면 아이콘이 커져요.'],t:'',k:'바탕화면 앱 아이콘 크게 배치'},
+{g:'',id:'lock',n:'잠금화면 및 AOD',ic:'lock',c:'#7a5cf0',sub:'화면 잠금 방식 · Always On Display',s:'화면 잠금 비밀번호·지문을 정해요.',d:'휴대폰을 켤 때 넣는 비밀번호, 패턴, 지문, 얼굴 인식을 정하거나 바꿔요.',st:[SET,'\'잠금화면 및 AOD\'를 눌러요.','\'화면 잠금 방식\'을 눌러 원하는 방법을 골라요.'],t:'잠금 비밀번호는 꼭 따로 적어 두세요.',k:'비밀번호 패턴 지문 얼굴 잠금'},
+{g:'',id:'security',n:'보안 및 개인정보 보호',ic:'shield',c:'#33b36b',sub:'보안 · 권한',s:'휴대폰 보안 상태를 확인해요.',d:'휴대폰이 안전한지 점검하고, 앱이 사진·위치에 접근하는 권한을 관리해요.',st:[SET,'\'보안 및 개인정보 보호\'를 눌러요.','초록색이면 안전한 상태예요. 주황·빨강이면 안내를 따라 눌러요.'],t:'',k:'보안 해킹 개인정보 권한 바이러스'},
+{g:'',id:'loc',n:'위치',ic:'gps',c:'#33b36b',sub:'위치 서비스',s:'위치 사용 여부와 앱별 권한을 정해요.',d:'지도·내비 앱이 내 위치를 쓸 수 있게 하거나 막아요.',st:[SET,'\'위치\'를 눌러요.','맨 위 스위치로 켜고 끄세요.'],t:'',k:'gps 위치 지도'},
+{g:'',id:'sos',n:'안전 및 긴급',ic:'sos',c:'#f05a5a',sub:'긴급 SOS · 의료 정보',s:'위급할 때 도움을 요청하는 기능이에요.',d:'측면 버튼을 여러 번 빠르게 누르면 긴급 전화를 걸거나 가족에게 위치를 보낼 수 있게 설정해요.',st:[SET,'\'안전 및 긴급\'을 눌러요.','\'긴급 SOS\'를 눌러 켜고, \'긴급 연락처\'에 가족을 추가해요.'],t:'자녀와 함께 미리 설정해 두시면 안심이에요.',k:'응급 긴급 119 sos 위급 가족'},
+{g:'',id:'account',n:'계정 및 백업',ic:'cloud',c:'#3e8ef7',sub:'계정 관리 · 백업',s:'사진·연락처를 안전하게 저장해요.',d:'삼성·구글 계정에 연락처, 사진, 문자 등을 저장(백업)해 두고 새 휴대폰으로 옮길 때 써요.',st:[SET,'\'계정 및 백업\'을 눌러요.','\'데이터 백업\'을 눌러 \'지금 백업\'을 눌러요.'],t:'',k:'백업 저장 클라우드 계정 연락처'},
+{g:'',id:'google',n:'Google',ic:'g',c:'#3e8ef7',sub:'Google 서비스',s:'구글 계정과 서비스를 관리해요.',d:'유튜브·플레이 스토어 등에서 쓰는 구글 계정을 관리해요.',st:[SET,'\'Google\'을 눌러요.'],t:'',k:'구글 계정 플레이스토어 유튜브'},
+{g:'',id:'adv',n:'유용한 기능',ic:'star',c:'#f08a00',sub:'측면 버튼 · 모션 및 제스처',s:'측면 버튼, 손동작 같은 추가 기능을 정해요.',d:'측면 버튼을 두 번 눌러 카메라 켜기, 화면 두 번 두드려 켜기 같은 편리한 기능이 있어요. (기종에 따라 \'고급 기능\'으로 보일 수 있어요)',st:[SET,'\'유용한 기능\'을 눌러요.','\'측면 버튼\', \'모션 및 제스처\' 등을 눌러 바꿔요.'],t:'',k:'고급 기능 측면버튼 제스처'},
+{g:'',id:'wellbeing',n:'디지털 웰빙 및 자녀 보호',ic:'leaf',c:'#33b36b',sub:'사용 시간 · 자녀 보호',s:'휴대폰을 하루에 얼마나 썼는지 보여 줘요.',d:'오늘 휴대폰을 얼마나 오래 봤는지, 어떤 앱을 많이 썼는지 확인해요.',st:[SET,'\'디지털 웰빙 및 자녀 보호\'를 눌러요.'],t:'',k:'사용시간 휴대폰 오래'},
+{g:'',id:'care',n:'디바이스 케어',ic:'care',c:'#33b36b',sub:'저장공간 · 메모리',s:'휴대폰을 점검하고 정리해요.',d:'휴대폰이 느릴 때 버튼 하나로 정리하고, 저장공간이 얼마나 남았는지 봐요.',st:[SET,'\'디바이스 케어\'를 눌러요.','\'지금 최적화\'를 누르면 정리돼요.'],t:'휴대폰이 느려지면 가끔 눌러 주세요. 껐다 켜는 것도 도움이 돼요.',k:'느려요 정리 최적화 저장공간 용량'},
+{g:'',id:'apps',n:'애플리케이션',ic:'apps',c:'#3e8ef7',sub:'기본 앱 · 앱 설정',s:'설치된 앱을 관리하거나 지워요.',d:'휴대폰에 깔린 앱 목록을 보고, 필요 없는 앱을 지우거나 권한을 바꿔요.',st:[SET,'\'애플리케이션\'을 눌러요.','앱 이름을 누르고 \'설치 삭제\'를 누르면 지워져요.'],t:'모르는 앱은 지우기 전에 자녀에게 물어보세요.',k:'앱 삭제 지우기 어플'},
+{g:'',id:'general',n:'일반',ic:'general',c:'#888',sub:'언어 · 날짜 및 시간 · 키보드',s:'언어, 날짜·시간, 키보드를 정해요.',d:'휴대폰 언어, 시간, 글자 입력하는 자판(키보드) 모양을 바꿔요.',st:[SET,'\'일반\'을 눌러요.','\'언어\', \'날짜 및 시간\', \'삼성 키보드 설정\' 등을 눌러요.'],t:'키보드 모양(천지인·쿼티)도 여기 \'삼성 키보드 설정\'에서 바꿔요.',k:'키보드 자판 천지인 언어 시간 날짜'},
+{g:'',id:'access',n:'접근성',ic:'access',c:'#33b36b',sub:'시인성 향상 · 청각 보조',s:'잘 안 보이거나 안 들릴 때 도와주는 기능이에요.',d:'화면을 더 크게·선명하게 하거나, 소리를 더 잘 들리게 하는 기능이 모여 있어요.',st:[SET,'\'접근성\'을 눌러요.','\'시인성 향상\'에서 고대비, 확대 등을, \'청각 보조\'에서 소리 보조를 켜요.'],t:'',k:'잘안보여 잘안들려 확대 돋보기 청각 시력'},
+{g:'',id:'update',n:'소프트웨어 업데이트',ic:'update',c:'#7a5cf0',sub:'다운로드 및 설치',s:'휴대폰을 최신으로 바꿔요.',d:'삼성이 보내 주는 새 프로그램으로 휴대폰을 고치고 더 안전하게 만들어요.',st:[SET,'\'소프트웨어 업데이트\'를 눌러요.','\'다운로드 및 설치\'를 눌러요. 와이파이에 연결하고 충전기를 꽂고 하세요.'],t:'업데이트 중에는 휴대폰을 끄지 마세요.',k:'업데이트 최신 버전'},
+{g:'',id:'about',n:'휴대전화 정보',ic:'info',c:'#888',sub:'상태 · 법률 정보 · 전화번호',s:'내 휴대폰 이름, 전화번호를 확인해요.',d:'휴대폰 모델명, 내 전화번호, 소프트웨어 버전을 볼 수 있어요.',st:[SET,'맨 아래 \'휴대전화 정보\'를 눌러요.'],t:'수리점이나 자녀가 \'무슨 폰이에요?\' 물으면 여기 모델명을 알려 주세요.',k:'내 번호 전화번호 모델 기종'}
+];
+Q.forEach(x=>x.src='q');S.forEach(x=>x.src='s');
+const ALL=[...Q,...S];
+const $=s=>document.querySelector(s);
+const st={tab:'q',view:'phone',q:''};
+try{const z=localStorage.getItem('gz');if(z)setZ(z)}catch(e){}
+function setZ(z){document.documentElement.style.setProperty('--z',z);document.querySelectorAll('.zoom button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===String(z)));try{localStorage.setItem('gz',z)}catch(e){}}
+if(!getComputedStyle(document.documentElement).getPropertyValue('--z').trim()||!document.querySelector('.zoom [aria-pressed=true]'))setZ('1');
+
+const ico=(x,cls='')=>`<span class="ic ${cls}" ${x.c?`style="background:${x.c}"`:''}>${svg(x.ic)}</span>`;
+const card=(x,badge)=>`<button class="card" data-id="${x.id}">${ico(x,'off')}<div>${badge?`<em>${x.src==='q'?'빠른 설정창':'설정 앱'}</em>`:''}<b>${x.n}</b><span class="tx">${x.s}</span></div></button>`;
+const tileName=x=>x.n.replace(/ \(.*\)/,'').replace('소리 · 진동 · 무음','소리').replace('비행기 탑승 모드','비행기 탑승 모드');
+
+function quickPhone(){
+  const tiles=Q.filter(x=>!['bright','edit'].includes(x.id));
+  return `<div class="wrap"><div class="phone"><div class="screen">
+  <div class="sbar"><span>12:45</span><span class="cam"></span><span>100%</span></div>
+  <div class="qp">
+    <div class="qtop"><div>11월 30일 월요일<small>눌러서 알아보세요</small></div>
+      <span style="display:flex;gap:6px"><button class="tile" data-id="edit" aria-label="아이콘 추가·순서 바꾸기"><span class="ic off" style="width:40px;height:40px">${svg('pencil')}</span></button></span></div>
+    <button class="bright" data-id="bright" aria-label="밝기 조절">${svg('sun').replace('<svg','<svg width="22" height="22"')}<span class="bar"></span></button>
+    <div class="grid">${tiles.map((x,i)=>`<button class="tile" data-id="${x.id}"><span class="ic ${x.on?'':'off'} ${i===0?'tap':''}">${svg(x.ic)}</span>${tileName(x)}</button>`).join('')}</div>
+  </div></div></div>
+  <div class="side"><h2>휴대폰 맨 위를 쓸어내리면 나오는 화면이에요</h2>
+  <p>휴대폰 그림에서 <b>내 휴대폰과 똑같이 생긴 아이콘</b>을 찾아 눌러 보세요. 무슨 기능인지, 어떻게 켜는지 크게 알려 드려요.</p>
+  <div class="legend"><span><i style="background:var(--blue)"></i>파란색 = 켜짐</span><span><i style="background:#d9dbe2"></i>회색 = 꺼짐</span></div>
+  <p>소리·자동 회전은 색 대신 <b>아이콘 모양과 이름</b>이 바뀌어요. 화면 캡처는 누르면 바로 찍혀요.</p>
+  <p>안내서에 있는 아이콘이 내 휴대폰에 없으면 <b>연필 모양</b>을 눌러 보세요.</p></div></div>`;
+}
+function setPhone(){
+  const grp=[];S.forEach(x=>{const g=x.g||'·';let G=grp.find(y=>y.g===g);if(!G)grp.push(G={g,items:[]});G.items.push(x)});
+  // 실제 설정 앱 묶음처럼 나누기
+  const main=S.filter(x=>!x.g),cut=[2,6,10,14,18,23];let blocks=[],a=0;cut.forEach(c=>{blocks.push(main.slice(a,c));a=c});blocks.push(main.slice(a));
+  const row=x=>`<button class="row" data-id="${x.id}">${ico(x)}<span><b>${x.n}</b><small>${x.sub}</small></span></button>`;
+  return `<div class="wrap"><div class="phone"><div class="screen">
+  <div class="sbar"><span>12:45</span><span class="cam"></span><span>100%</span></div>
+  <div class="st"><h3>설정</h3>
+    <div class="prof"><span class="av"></span><span><b>삼성 계정</b><small style="display:block;color:#777;font-size:13px">내 이름이 보여요</small></span></div>
+    ${blocks.filter(b=>b.length).map(b=>`<div class="grp">${b.map(row).join('')}</div>`).join('')}
+  </div></div></div>
+  <div class="side"><h2>톱니바퀴 모양 ‘설정’ 앱을 열면 나오는 화면이에요</h2>
+  <p>휴대폰 그림 안을 <b>위아래로 밀어서</b> 모든 메뉴를 볼 수 있어요. 궁금한 메뉴를 눌러 보세요.</p>
+  <h2 style="margin-top:22px">부모님이 자주 찾는 것</h2>
+  <div class="list">${S.filter(x=>x.g).map(x=>card(x)).join('')}</div></div></div>`;
+}
+function list(arr){
+  if(st.tab==='s'){
+    return `<div class="list"><h3 class="gtitle">부모님이 자주 찾는 것</h3>${arr.filter(x=>x.g).map(x=>card(x)).join('')}<h3 class="gtitle">설정 앱 메뉴 (위에서부터 순서대로)</h3>${arr.filter(x=>!x.g).map(x=>card(x)).join('')}</div>`;
+  }
+  return `<div class="list">${arr.map(x=>card(x)).join('')}</div>`;
+}
+const hint=()=>st.tab==='q'
+ ?`<div class="hint">${ico({ic:'swipe'})}<div><b>여는 법</b> · 화면 맨 위에 손가락을 대고 아래로 쓸어내려요.<br>새 갤럭시는 <b>오른쪽 위에서 한 번</b>, 기존 방식은 <b>두 번</b> 내려요.</div></div>`
+ :`<div class="hint">${ico({ic:'general',c:'#888'})}<div><b>여는 법</b> · 앱 화면에서 <b>톱니바퀴 모양 ‘설정’</b>을 눌러요.<br>빠른 설정창 오른쪽 위 톱니바퀴를 눌러도 열려요.</div></div>`;
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+function render(){
+  const o=$('#out');
+  if(st.q){
+    const q=norm(st.q);const r=ALL.filter(x=>norm(x.n+x.s+x.k+(x.sub||'')+x.d).includes(q));
+    o.innerHTML=`<h2 style="font-size:calc(24px*var(--z));margin:18px 0 12px">‘${esc(st.q)}’ 찾은 결과 ${r.length}개</h2>`+(r.length?`<div class="list">${r.map(x=>card(x,1)).join('')}</div>`:`<div class="empty">찾는 기능이 없어요.<br>‘소리’, ‘글자’, ‘사진’, ‘인터넷’처럼 짧게 써 보세요.</div>`);
+    return;
+  }
+  o.innerHTML=hint()+(st.view==='phone'?(st.tab==='q'?quickPhone():setPhone()):list(st.tab==='q'?Q:S));
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=null,lastFocus=null;
+function seq(x){return x.src==='q'?Q:S}
+function open(id){
+  const x=ALL.find(y=>y.id===id);if(!x)return;cur=x;
+  const arr=seq(x),i=arr.indexOf(x);
+  $('#sheet').innerHTML=`<div class="sh-head">${ico(x)}<div><h2 id="shT">${x.n}</h2><p>${x.src==='q'?'빠른 설정창':'설정 앱'+(x.sub?' · '+x.sub:'')}</p></div></div>
+  <p class="what"><b>${x.s}</b><br>${x.d}</p>
+  <h3>이렇게 해요</h3><ol class="steps">${x.st.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
+  ${x.t?`<div class="tip"><b>알아 두세요</b>${x.t}</div>`:''}
+  <div class="nav"><button id="pv" ${i<=0?'disabled':''}>‹ 이전</button><button class="close" id="cl">닫기</button><button id="nx" ${i>=arr.length-1?'disabled':''}>다음 ›</button></div>`;
+  $('#ov').classList.add('on');$('#sheet').scrollTop=0;$('#cl').focus();
+  $('#pv').onclick=()=>open(arr[i-1].id);$('#nx').onclick=()=>open(arr[i+1].id);$('#cl').onclick=close;
+}
+function close(){$('#ov').classList.remove('on');if(lastFocus)lastFocus.focus()}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&!$('#nx').disabled)$('#nx').click();if(e.key==='ArrowLeft'&&!$('#pv').disabled)$('#pv').click()});
+$('#out').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){lastFocus=b;open(b.dataset.id)}});
+document.querySelectorAll('.zoom button').forEach(b=>b.onclick=()=>setZ(b.dataset.z));
+function tab(t){st.tab=t;$('#t-quick').setAttribute('aria-selected',t==='q');$('#t-set').setAttribute('aria-selected',t==='s');if(st.q){st.q='';$('#q').value='';$('#qx').style.display='none'}render()}
+$('#t-quick').onclick=()=>tab('q');$('#t-set').onclick=()=>tab('s');
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;document.querySelectorAll('.views button').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim();$('#qx').style.display=st.q?'block':'none';render()});
+$('#qx').onclick=()=>{$('#q').value='';st.q='';$('#qx').style.display='none';render();$('#q').focus()};
+render();
+}
+</script>
+</body>
+</html>
