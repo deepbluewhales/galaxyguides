@@ -8,8 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 다정하고 또박또박 — 부모님께 옆에서 하나씩 짚어 드리는 말투
-   IDEA: 손에 든 갤럭시 화면 그대로 — 똑같이 생긴 걸 눌러 보면 설명이 나오는 안내서
-   PICTURE: 빠른 설정창 / 설정 앱을 흉내 낸 휴대폰 화면이 첫 화면의 주인공
+   IDEA: 손에 든 갤럭시(또는 아이폰) 화면 그대로 — 똑같이 생긴 걸 눌러 보면 설명이 나오는 안내서
+   PICTURE: 빠른 설정창(아이폰은 제어 센터) / 설정 앱을 흉내 낸 휴대폰 화면이 첫 화면의 주인공
+   DEVICE: 보기 설정 맨 위에서 갤럭시·아이폰을 고르고, 주소 끝 ?기기=아이폰 으로 바로 열 수도 있어요
    COLOUR and TYPE: 연한 하늘색 바탕 + 갤럭시 파랑, Noto Sans KR 굵게, 본문 20px부터
    LAYOUT: 제목 + 보기 설정(톱니바퀴) → 탭 → 검색 → 휴대폰(또는 목록) → 눌렀을 때 큰 설명 창 */
 :root{color-scheme:light dark;
@@ -37,9 +38,11 @@ h1 small{display:block;font-size:.55em;font-weight:700;color:var(--sub);margin-t
 .zoom{display:flex;gap:8px}
 .zoom button{flex:1;height:60px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:900;line-height:1}
 .zoom button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.views{display:flex;gap:8px}
-.views button{flex:1;min-height:56px;padding:0 10px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:700;line-height:1.25}
+.views,.devs{display:flex;gap:8px}
+.views button,.devs button{flex:1;min-height:56px;padding:0 10px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:700;line-height:1.25}
 .views button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.devs button{font-weight:900;font-size:19px}
+.devs button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
 .pclose{display:block;width:100%;margin-top:18px;min-height:54px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-weight:900}
 .search{max-width:1100px;margin:12px auto 0;position:relative}
 .search input{width:100%;height:64px;border-radius:18px;border:3px solid var(--ink);background:var(--card);padding:0 60px 0 58px;font-size:calc(21px*var(--z))}
@@ -101,6 +104,53 @@ main{max-width:1100px;width:calc(100% - 2*max(4vw,16px));margin:auto;padding:18p
 .row.plain small{font-size:13.5px;color:#4f7fd6}
 .row:hover{background:#f1f5ff}
 .grp .row:first-child{border-radius:22px 22px 0 0}.grp .row:last-child{border-radius:0 0 22px 22px}
+/* 아이폰 공통 (가운데 알약 모양 카메라) */
+.ios .sbar{padding:10px 26px 6px;align-items:center}
+.ios .sbar .cam{width:88px;height:26px;border-radius:14px}
+/* 아이폰 제어 센터 */
+.screen.cc{background:linear-gradient(165deg,#56627f,#2b3043 55%,#1b1e29);color:#fff}
+.ccw{padding:4px 16px 22px}
+.cc-top{display:flex;justify-content:space-between;padding:2px 2px 12px}
+.cc-top .cc-b{width:42px}
+.cc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cc-b{border:0;padding:0;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;transition:transform .15s}
+.cc-b svg{width:46%;height:46%}
+.cc-b.on{background:var(--oc,#0a84ff)}
+.cc-mod{grid-column:span 2;border:0;border-radius:26px;background:rgba(255,255,255,.2);color:#fff;transition:transform .15s}
+.conn{grid-row:span 2;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;place-items:center}
+.conn .cc-b{width:100%}
+.music{grid-row:span 2;aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:14px;text-align:left;font-size:13px;font-weight:700;line-height:1.3}
+.music>svg{width:32px;height:32px;padding:6px;border-radius:9px;background:rgba(255,255,255,.25)}
+.music .ctl{display:flex;justify-content:space-around;width:100%}
+.music .ctl svg{width:20px;height:20px}
+.focus{display:flex;align-items:center;gap:8px;padding:0 10px;aspect-ratio:2.17/1;font-weight:700;font-size:14px;text-align:left;line-height:1.2}
+.focus .fi{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;flex:none}
+.focus .fi svg{width:58%;height:58%}
+.cc-sl{grid-row:span 2;border:0;padding:0;border-radius:26px;background:rgba(255,255,255,.2);position:relative;overflow:hidden;color:#5a5a60;transition:transform .15s}
+.cc-sl .fill{position:absolute;left:0;right:0;bottom:0;height:var(--lv);background:#f4f4f6}
+.cc-sl svg{position:absolute;left:50%;bottom:14px;translate:-50% 0;width:28px;height:28px}
+.cc-b:hover,button.cc-mod:hover,.cc-sl:hover{transform:scale(1.05)}
+.cc-more{margin:18px 2px 10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.8)}
+/* 아이폰 설정 앱 */
+.ios .st h3{font-size:32px;font-weight:800;margin:20px 6px 12px}
+.ios-sch{display:flex;align-items:center;gap:6px;background:#e3e3e8;border-radius:12px;padding:8px 10px;margin:0 0 14px;color:#8a8a8e;font-size:16px}
+.ios-sch svg{width:18px;height:18px}
+button.prof{border:0;width:100%;text-align:left;color:#111}
+button.prof:hover{background:#f1f5ff}
+.ios .prof{border-radius:16px;margin-bottom:14px}
+.ios .prof .av{width:54px;height:54px}
+.prof .chev{margin-left:auto;font-size:22px;line-height:1;color:#c4c4c7;font-weight:700}
+.ios .grp{border-radius:16px;padding:0;margin-bottom:14px}
+.ios .grp .row:first-child{border-radius:16px 16px 0 0}.ios .grp .row:last-child{border-radius:0 0 16px 16px}.ios .grp .row:only-child{border-radius:16px}
+.ios .row{padding:9px 14px}
+.ios .row .ic{width:30px;height:30px;border-radius:8px}
+.ios .row b{font-weight:500;font-size:16.5px}
+.ios .grp .row+.row{background-image:linear-gradient(#dcdce1,#dcdce1);background-repeat:no-repeat;background-position:56px 0;background-size:calc(100% - 56px) 1px}
+.ios .row .chev{color:#c4c4c7;font-size:22px}
+.row .rv{margin-left:auto;color:#8a8a8e;font-size:15px;white-space:nowrap}
+.row .rv+.chev{margin-left:0}
+.sw{margin-left:auto;width:50px;height:30px;border-radius:15px;background:#e3e3e8;position:relative;flex:none}
+.sw::after{content:'';position:absolute;left:2px;top:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 /* 안쪽 화면 */
 .sub-top{display:flex;align-items:center;gap:2px;margin:12px 0 14px}
 .sub-top h3{margin:0;font-size:24px;font-weight:700}
@@ -175,13 +225,19 @@ footer{max-width:1100px;width:calc(100% - 2*max(4vw,16px));margin:auto;padding:0
 <body>
 <header>
   <div class="top">
-    <h1>갤럭시 안내서<small>모르는 모양이 있으면 눌러 보세요. 크게 설명해 드려요.</small></h1>
+    <h1><span id="devName">갤럭시</span> 안내서<small>모르는 모양이 있으면 눌러 보세요. 크게 설명해 드려요.</small></h1>
     <div class="opts">
       <button class="gear" id="gear" aria-expanded="false" aria-controls="panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>보기 설정</span>
       </button>
       <div class="panel" id="panel" role="group" aria-label="보기 설정" hidden>
+        <div class="pg"><b>휴대폰 종류</b>
+          <div class="devs" role="group" aria-label="휴대폰 종류">
+            <button data-d="g" aria-pressed="true">갤럭시</button>
+            <button data-d="i" aria-pressed="false">아이폰</button>
+          </div>
+        </div>
         <div class="pg"><b>글자 크기</b>
           <div class="zoom" role="group" aria-label="글자 크기">
             <button data-z="1" style="font-size:18px" aria-label="글자 보통">가</button>
@@ -215,7 +271,7 @@ footer{max-width:1100px;width:calc(100% - 2*max(4vw,16px));margin:auto;padding:0
   <div id="out"></div>
 </main>
 
-<footer>
+<footer id="foot">
   갤럭시 기종과 소프트웨어(One UI) 버전에 따라 아이콘 모양·색·이름·위치가 조금 다를 수 있어요. 비슷하게 생긴 것을 찾아 보세요.
 </footer>
 
@@ -292,7 +348,26 @@ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
 sd:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7v3M12 7v3M15 7v3"/>',
 stop:'<circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/>',
 tap:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.5a6 6 0 0 1-4.6-2.2l-2.8-3.2a1.5 1.5 0 0 1 2.3-1.9L9 16"/>',
-swipe:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 8l3 3 3-3M9 13l3 3 3-3"/>'
+swipe:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 8l3 3 3-3M9 13l3 3 3-3"/>',
+// 아이폰용
+cell:'<path d="M12 11v10"/><circle cx="12" cy="9" r="1.8"/><path d="M8.2 5.5a5.5 5.5 0 0 0 0 7M15.8 5.5a5.5 5.5 0 0 1 0 7M5.3 3a9.5 9.5 0 0 0 0 12M18.7 3a9.5 9.5 0 0 1 0 12"/>',
+airdrop:'<circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M8.5 15.5a5 5 0 1 1 7 0M5.6 18.4a9 9 0 1 1 12.8 0"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.2 1.2M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.2-1.2"/>',
+mirror:'<rect x="2.5" y="4" width="14" height="10" rx="1.5"/><path d="M19 9h1.5a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-1.5"/>',
+half:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
+calc:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h3.5"/>',
+camera:'<path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5L9 4.5h6L16.5 7H19a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.5"/>',
+music:'<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+power:'<path d="M12 3v8M7.1 6.3a7.5 7.5 0 1 0 9.8 0"/>',
+plusc:'<path d="M12 5v14M5 12h14"/>',
+aa:'<text x="7.5" y="17.5" font-size="9" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif">A</text><text x="15.5" y="18.5" font-size="15" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif">A</text>',
+hourglass:'<path d="M6.5 3h11M6.5 21h11M8 3v2.5c0 2.5 4 4 4 6.5s-4 4-4 6.5V21M16 3v2.5c0 2.5-4 4-4 6.5s4 4 4 6.5V21"/>',
+wallet:'<rect x="3" y="5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18M3 13h18"/>',
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+mic:'<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
+prev:'<path d="M12 6v12L4 12zM20 6v12l-8-6z" fill="currentColor" stroke="none"/>',
+next:'<path d="M12 6v12l8-6zM4 6v12l8-6z" fill="currentColor" stroke="none"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||''}</svg>`;
 const OPEN='빠른 설정창을 열어요. 화면 맨 위 가장자리에 손가락을 대고 아래로 쓸어내려요. (기존 방식은 두 번, 새 갤럭시는 오른쪽 위에서 한 번)';
@@ -485,9 +560,80 @@ Q.forEach(x=>x.src='q');S.forEach(x=>x.src='s');
 S.forEach(m=>{const kids=KIDS[m.id];if(!kids)return;m.kids=kids;kids.forEach(k=>{k.p=m;k.src='s';k.c=m.c;k.st=[SET,m.st[1],...k.st]})});
 const SUB=S.flatMap(m=>m.kids||[]);
 const ALL=[...Q,...S,...SUB];
-const where=x=>x.src==='q'?'빠른 설정창':x.p?`설정 앱 › ${x.p.n}`:'설정 앱';
+
+// ===== 아이폰 (1단계: 제어 센터 + 설정 앱 첫 화면) =====
+const IOPEN='제어 센터를 열어요. 화면 오른쪽 위 모서리(배터리 표시 쪽)에 손가락을 대고 아래로 쓸어내려요. (아래쪽에 동그란 홈 버튼이 있는 아이폰은 화면 맨 아래에서 위로 쓸어올려요)';
+const ISET='회색 톱니바퀴 모양 \'설정\' 앱을 눌러 열어요.';
+const IADD='제어 센터에 이 버튼이 안 보이면 왼쪽 위 ＋를 누르고 \'컨트롤 추가\'에서 꺼내 와요.';
+// oc: 제어 센터 그림에서 켜졌을 때 색
+const IQ=[
+{id:'i-wifi',n:'와이파이 (Wi-Fi)',ic:'wifi',on:1,oc:'#0a84ff',s:'집이나 카페의 인터넷에 연결해요.',d:'와이파이에 연결되어 있으면 요금제 데이터를 쓰지 않고 인터넷을 써요. 집에서는 항상 켜 두시면 좋아요.',st:[IOPEN,'왼쪽 위 네 개 묶음에서 부채꼴 모양을 누르면 켜지고(파란색), 다시 누르면 꺼져요.','다른 곳에 연결하려면 부채꼴 모양을 길게 눌러 목록에서 이름을 골라요.','처음 연결하는 곳은 \'설정\' › \'Wi-Fi\'에서 이름을 누르고 비밀번호를 넣은 뒤 \'연결\'을 눌러요.'],t:'제어 센터에서 끄면 잠시 연결만 끊기고 다음 날 저절로 다시 연결될 수 있어요. 완전히 끄려면 \'설정\' › \'Wi-Fi\'에서 끄세요.',k:'인터넷 무선 공유기 데이터 아끼기 카페 와이파이 비밀번호'},
+{id:'i-bt',n:'블루투스 (Bluetooth)',ic:'bt',on:1,oc:'#0a84ff',s:'무선 이어폰·시계·자동차와 연결해요.',d:'선 없이 에어팟 같은 이어폰, 애플워치, 자동차 스피커를 휴대폰과 이어 줘요.',st:[IOPEN,'왼쪽 위 네 개 묶음에서 B처럼 생긴 모양을 눌러 켜요(파란색).','처음 연결하는 기기는 \'설정\' › \'Bluetooth\'에서 아래 \'기타 기기\'에 나온 이름을 눌러요.','한 번 연결해 두면 다음부터는 저절로 연결돼요.'],t:'에어팟은 처음 연결할 때 휴대폰 옆에서 케이스 뚜껑을 열기만 해도 연결 화면이 떠요.',k:'이어폰 에어팟 워치 시계 자동차 무선 스피커 블루투스'},
+{id:'i-cell',n:'셀룰러 데이터',ic:'cell',on:1,oc:'#30d158',s:'와이파이가 없는 곳에서 인터넷을 써요.',d:'통신사 요금제에 들어 있는 데이터로 인터넷을 써요. 끄면 밖에서 카카오톡·인터넷이 안 돼요.',st:[IOPEN,'왼쪽 위 네 개 묶음에서 안테나 모양을 눌러 켜거나 꺼요. 초록색이면 켜져 있어요.'],t:'밖에서 카카오톡이 안 보내지면 이 버튼이 꺼져 있지 않은지 확인하세요.',k:'인터넷 안됨 카톡 안됨 요금제 lte 5g 데이터 모바일데이터 셀룰러'},
+{id:'i-plane',n:'비행기 모드',ic:'plane',oc:'#ff9f0a',s:'전화·문자·인터넷 통신을 잠시 모두 꺼요.',d:'비행기 안처럼 전파를 쓰면 안 되는 곳에서 켜요. 켜져 있으면 전화도 문자도 오지 않아요.',st:[IOPEN,'왼쪽 위 네 개 묶음에서 비행기 모양을 누르면 켜져요(주황색). 다시 누르면 꺼져요.'],t:'갑자기 전화·문자가 안 되면 이 버튼이 실수로 켜져 있는지 꼭 확인하세요. 화면 맨 위에 작은 비행기 표시가 보이면 켜진 거예요.',k:'전화 안됨 문자 안옴 통신 끊김 비행기 비행기모드'},
+{id:'i-music',n:'재생 중 (음악·동영상)',ic:'music',s:'듣고 있는 음악이나 동영상을 멈추거나 넘겨요.',d:'지금 소리가 나오는 음악·라디오·동영상을 앱을 열지 않고 바로 멈추거나 다음 곡으로 넘겨요. 아무것도 안 틀었으면 \'재생 중이 아님\'이라고 보여요.',st:[IOPEN,'오른쪽 위 큰 네모에서 세모(재생) 모양을 누르면 다시 나오고, 두 줄(일시 정지) 모양을 누르면 멈춰요.','오른쪽 겹친 세모는 다음 곡, 왼쪽 겹친 세모는 앞으로 돌아가요.'],t:'어디서 소리가 나는지 모를 때 여기를 보면 어떤 앱에서 나오는지 알 수 있어요.',k:'음악 노래 멈춤 정지 재생 소리 유튜브 라디오'},
+{id:'i-orient',n:'화면 방향 잠금',ic:'rotate',s:'휴대폰을 눕혀도 화면이 세로로 그대로 있게 해요.',d:'켜져 있으면 휴대폰을 옆으로 눕혀도 화면이 돌아가지 않아요. 꺼져 있으면 휴대폰을 따라 화면이 가로로 돌아가요.',st:[IOPEN,'자물쇠 둘레에 화살표가 있는 모양을 눌러요. 흰 바탕에 빨간 자물쇠가 되면 켜진 거예요.','다시 누르면 꺼져서 화면이 자유롭게 돌아가요.'],t:'동영상을 가로로 크게 보고 싶은데 화면이 안 돌아가면 이 버튼을 꺼 보세요.',k:'화면 돌아가 가로 세로 고정 회전 동영상 크게 자동회전'},
+{id:'i-mirror',n:'화면 미러링',ic:'mirror',s:'휴대폰 화면을 TV에 크게 띄워요.',d:'애플 TV나 \'AirPlay\'가 되는 스마트 TV에 휴대폰 화면을 그대로 보여 줘요. 사진·동영상을 크게 볼 때 좋아요.',st:[IOPEN,'네모 두 개가 겹친 모양을 눌러요.','목록에 나오는 우리 집 TV 이름을 골라요. TV에 숫자가 나오면 휴대폰에 그대로 넣어요.','그만 보려면 다시 누르고 \'미러링 중단\'을 눌러요.'],t:'TV와 휴대폰이 같은 와이파이에 있어야 해요. 목록에 TV가 안 보이면 그 TV는 지원하지 않을 수 있어요.',k:'티비 tv 화면 크게 미러링 에어플레이 airplay'},
+{id:'i-focus',n:'집중 모드 (방해 금지)',ic:'dark',s:'전화·알림 소리를 잠시 줄여요.',d:'자거나 모임 중일 때 전화·알림이 울리지 않게 해요. \'방해 금지\', \'수면\' 같은 모드가 들어 있어요.',st:[IOPEN,'달 모양과 \'집중 모드\' 글자가 있는 긴 버튼을 눌러요.','\'방해 금지\'를 누르면 켜져요. 다시 누르면 꺼져요.'],t:'전화가 와도 소리가 안 나면 집중 모드가 켜져 있는지 확인하세요. 화면 맨 위나 잠금화면에 달 모양이 보이면 켜진 거예요.',k:'전화 안울림 조용 잠 수면 알림 끄기 방해금지 집중'},
+{id:'i-bright',n:'밝기',ic:'sun',s:'화면을 밝게 하거나 어둡게 해요.',d:'해 모양이 있는 세로 막대를 손가락으로 밀어 화면 밝기를 바꿔요. 위로 밀면 밝아져요.',st:[IOPEN,'해 모양이 있는 세로 막대를 찾아요.','막대 위에 손가락을 대고 위로 밀면 밝아지고, 아래로 밀면 어두워져요.'],t:'막대를 길게 누르면 \'다크 모드\'와 \'Night Shift\'(화면을 누렇게 해서 눈을 편하게) 버튼이 나와요.',k:'밝게 어둡게 화면 안보여 눈부심 나이트시프트 누렇게'},
+{id:'i-vol',n:'음량',ic:'sound',s:'소리 크기를 키우거나 줄여요.',d:'스피커 모양이 있는 세로 막대를 밀어 음악·동영상 소리 크기를 바꿔요.',st:[IOPEN,'스피커 모양이 있는 세로 막대를 찾아요.','위로 밀면 커지고, 아래로 밀면 작아져요.'],t:'휴대폰 왼쪽 옆면의 위·아래 버튼으로도 소리를 키우고 줄일 수 있어요.',k:'소리 크게 작게 볼륨 안들려 음량'},
+{id:'i-torch',n:'손전등',ic:'torch',s:'휴대폰 뒷면의 불을 켜요.',d:'어두운 곳에서 휴대폰 뒤 카메라 옆에 있는 불빛을 손전등처럼 써요.',st:[IOPEN,'손전등 모양을 한 번 누르면 불이 켜지고, 다시 누르면 꺼져요.','길게 누르면 불빛 세기를 바꿀 수 있어요.'],t:'잠금화면 왼쪽 아래에 손전등 모양이 있으면 꾹 눌러도 켜져요. 다 쓰면 꼭 꺼 주세요.',k:'플래시 불빛 랜턴 어두울때 손전등'},
+{id:'i-timer',n:'타이머',ic:'timer',s:'정한 시간이 지나면 소리로 알려 줘요.',d:'라면 끓일 때, 약 먹을 시간 등 몇 분 뒤에 알림이 필요할 때 써요.',st:[IOPEN,'시계 모양을 누르면 \'시계\' 앱의 타이머가 열려요.','시간을 정하고 \'시작\'을 눌러요.'],t:'',k:'타이머 알람 시간 몇분 라면 시계'},
+{id:'i-calc',n:'계산기',ic:'calc',s:'계산기를 바로 열어요.',d:'시장이나 가게에서 금액을 계산할 때 앱을 찾지 않고 바로 열어요.',st:[IOPEN,'계산기 모양을 눌러요.'],t:'',k:'계산 더하기 금액 계산기'},
+{id:'i-camera',n:'카메라',ic:'camera',s:'사진기를 바로 열어요.',d:'홈 화면에서 카메라 앱을 찾지 않고 바로 사진을 찍을 수 있어요.',st:[IOPEN,'카메라 모양을 눌러요.','화면 아래 큰 흰 동그라미를 누르면 사진이 찍혀요.'],t:'잠금화면에서 화면을 왼쪽으로 밀어도 카메라가 바로 열려요.',k:'사진 찍기 카메라'},
+{id:'i-airdrop',n:'에어드롭 (AirDrop)',ic:'airdrop',oc:'#0a84ff',s:'가까이 있는 아이폰으로 사진·파일을 보내요.',d:'옆에 있는 가족의 아이폰·아이패드·맥으로 사진과 동영상을 바로 보내요.',st:[IOPEN,'왼쪽 위 네 개 묶음을 길게 누르면 버튼이 더 나와요. 거기서 \'AirDrop\'을 눌러요.','\'연락처만\'이나 \'모든 사람(10분 동안)\'을 골라 받을 수 있게 해요.','보낼 때는 \'사진\' 앱에서 사진을 고르고 공유 모양(네모에 위 화살표) › \'AirDrop\' › 받을 사람을 눌러요.'],t:'모르는 사람이 보낸 사진은 \'거절\'을 누르세요.',k:'사진 보내기 파일 전송 공유 에어드롭 에어드랍'},
+{id:'i-hotspot',n:'개인용 핫스팟',ic:'link',oc:'#30d158',s:'내 휴대폰 인터넷을 다른 기기와 나눠 써요.',d:'내 휴대폰이 와이파이 공유기처럼 되어 노트북·태블릿이 내 데이터로 인터넷을 써요.',st:[IOPEN,'왼쪽 위 네 개 묶음을 길게 누르면 버튼이 더 나와요. 거기서 고리 모양 \'개인용 핫스팟\'을 눌러요.','다른 기기에 넣을 비밀번호는 \'설정\' › \'개인용 핫스팟\'에서 볼 수 있어요.'],t:'내 요금제 데이터가 쓰이니 다 쓰면 꼭 끄세요.',k:'테더링 공유 노트북 인터넷 나눠쓰기 핫스팟'},
+{id:'i-silent',n:'무음 모드',ic:'dnd',oc:'#ff453a',s:'전화·알림 소리를 끄고 진동만 오게 해요.',d:'켜면 벨소리 대신 진동만 와요. 회의나 병원처럼 조용해야 할 때 써요.',st:[IOPEN,IADD,'줄 그어진 종 모양을 눌러 켜요. 다시 누르면 소리가 돌아와요.'],t:'전화 소리가 안 들리면 무음 모드가 켜져 있는지 먼저 보세요. 옆면 위쪽에 작은 스위치가 있는 아이폰은 스위치에 주황색이 보이면 무음이에요. 화면 쪽으로 밀면 소리가 나요.',k:'무음 진동 매너모드 조용 벨소리 안들려 전화 소리'},
+{id:'i-saver',n:'저전력 모드',ic:'saver',oc:'#ffd60a',s:'배터리를 오래 쓰게 도와줘요.',d:'배터리를 덜 쓰도록 몇몇 기능을 줄여요. 켜져 있으면 화면 맨 위 배터리 표시가 노란색이 돼요.',st:[IOPEN,IADD,'배터리 모양 버튼을 눌러 켜요.','\'설정\' › \'배터리\' › \'저전력 모드\'에서도 켜고 끌 수 있어요.'],t:'충전해서 배터리가 많이 차면 저절로 꺼져요.',k:'배터리 아끼기 충전 오래 절전 저전력 노란색'},
+{id:'i-dark',n:'다크 모드',ic:'half',s:'화면 바탕을 어둡게 바꿔요.',d:'흰 바탕이 검은 바탕으로 바뀌어요. 밤에 눈부심이 줄어요.',st:[IOPEN,'밝기 막대를 길게 누르면 왼쪽 아래에 \'다크 모드\' 버튼이 나와요. 눌러서 켜거나 꺼요.','반쪽이 까만 동그라미 버튼을 제어 센터에 따로 꺼내 둘 수도 있어요.'],t:'갑자기 화면이 까맣게 바뀌었다면 다크 모드가 켜진 거예요. 다시 눌러 끄면 돼요.',k:'검은 화면 어둡게 바탕 까맣게 야간 다크'},
+{id:'i-text',n:'텍스트 크기',ic:'aa',s:'글자 크기를 바로 키우거나 줄여요.',d:'문자·카카오톡·메뉴 글자가 작을 때 설정 앱에 들어가지 않고 바로 크게 바꿔요.',st:[IOPEN,IADD,'작은 A와 큰 A가 그려진 버튼을 눌러요.','세로 막대를 위로 밀면 글자가 커지고, 아래로 밀면 작아져요.'],t:'\'설정\' › \'손쉬운 사용\' › \'디스플레이 및 텍스트 크기\' › \'더 큰 텍스트\'에서 더 크게 키울 수도 있어요.',k:'글씨 크게 안보여 글자크기 폰트 확대 텍스트'},
+{id:'i-mag',n:'돋보기',ic:'zoomin',s:'카메라로 작은 글씨를 크게 비춰 봐요.',d:'약 봉투나 영수증의 작은 글씨를 카메라로 비추면 화면에 크게 보여 줘요.',st:[IOPEN,IADD,'돋보기 모양을 눌러요.','글씨에 휴대폰을 비추고, 아래 막대를 밀어 더 크게 해요.'],t:'어두우면 돋보기 화면 안의 손전등 버튼을 같이 켜 보세요.',k:'돋보기 확대 작은글씨 안보여 약 영수증'},
+{id:'i-rec',n:'화면 기록',ic:'rec',s:'휴대폰 화면을 동영상으로 찍어요.',d:'화면에서 일어나는 일을 그대로 동영상으로 저장해요.',st:[IOPEN,IADD,'동그라미 녹화 모양을 누르면 3초 뒤 녹화가 시작돼요.','끝내려면 화면 맨 위 빨간 표시를 누르고 \'중단\'을 눌러요. 영상은 \'사진\' 앱에 저장돼요.'],t:'화면을 사진으로 찍으려면(캡처) 오른쪽 옆면 버튼과 왼쪽 소리 키우기 버튼을 동시에 짧게 눌러요. 홈 버튼이 있는 아이폰은 홈 버튼과 옆면 버튼을 함께 눌러요.',k:'동영상 녹화 화면 찍기 캡처 캡쳐 스크린샷'},
+{id:'i-qr',n:'코드 스캐너 (QR)',ic:'qr',s:'네모난 QR 코드를 비추면 연결된 화면이 열려요.',d:'식당 메뉴판, 안내문 등에 있는 네모 무늬(QR 코드)를 카메라로 비추면 해당 인터넷 주소가 열려요.',st:[IOPEN,IADD,'네모 무늬 모양을 누르면 카메라가 켜져요.','QR 코드가 화면 안에 들어오게 비추고, 뜨는 주소를 눌러요.'],t:'카메라 앱으로 비춰도 돼요. 모르는 곳에 붙은 QR 코드는 가짜 사이트일 수 있어요. 열린 화면에서 개인정보나 카드번호를 넣지 마세요.',k:'큐알 qr 메뉴판 카메라 스캔'},
+{id:'i-edit',n:'버튼 추가·순서 바꾸기',ic:'plusc',s:'제어 센터에 없는 버튼을 꺼내 와요.',d:'이 안내서에 있는 버튼이 내 휴대폰 제어 센터에 안 보이면 추가할 수 있어요.',st:[IOPEN,'왼쪽 위 ＋ 모양을 눌러요.','아래쪽 \'컨트롤 추가\'를 누르고 원하는 버튼을 골라요.','버튼을 길게 눌러 끌면 자리를 옮길 수 있어요. 빈 곳을 누르면 끝나요.'],t:'자주 쓰는 손전등·텍스트 크기 같은 버튼을 앞쪽에 두면 편해요.',k:'편집 추가 없어요 안보여 순서 플러스 컨트롤'},
+{id:'i-power',n:'전원 끄기',ic:'power',s:'휴대폰을 꺼요.',d:'휴대폰이 이상하게 느리거나 멈췄을 때 껐다 켜면 나아지는 경우가 많아요.',st:[IOPEN,'오른쪽 위 전원 모양을 눌러요.','\'밀어서 전원 끄기\' 막대를 오른쪽으로 밀어요.','다시 켜려면 오른쪽 옆면 버튼을 사과 모양이 나올 때까지 길게 눌러요.'],t:'옆면 버튼과 소리 버튼 하나를 함께 길게 눌러도 전원 끄기 화면이 나와요.',k:'전원 끄기 껐다켜기 재부팅 재시작 멈춤 느려요'}
+];
+// prof: 맨 위 내 이름 칸, v: 오른쪽 회색 글자, sw: 오른쪽 스위치
+const IS=[
+{id:'i-acct',prof:1,n:'Apple 계정',ic:'person',c:'#8e8e93',sub:'내 이름 · iCloud · 백업',s:'사진·연락처를 iCloud에 안전하게 저장해요.',d:'설정 맨 위에 내 이름이 보이는 곳이에요. 앱을 받을 때 쓰는 Apple 계정과, 사진·연락처를 저장해 두는 iCloud를 관리해요.',st:[ISET,'맨 위 내 이름을 눌러요.','\'iCloud\'를 누르고 \'iCloud 백업\'이 켜져 있는지 확인해요.'],t:'Apple 계정 암호는 꼭 따로 적어 두세요. 휴대폰을 바꿀 때 필요해요.',k:'애플 계정 아이클라우드 icloud 백업 저장 연락처 사진 암호 아이디'},
+{id:'i-s-plane',n:'비행기 모드',ic:'plane',c:'#ff9500',sw:1,sub:'켜고 끄는 스위치',s:'전화·문자·인터넷 통신을 잠시 모두 꺼요.',d:'설정 맨 위 스위치로 비행기 모드를 켜고 꺼요. 제어 센터의 비행기 버튼과 같아요.',st:[ISET,'맨 위 \'비행기 모드\' 옆 스위치를 눌러요. 초록색이면 켜진 거예요.'],t:'전화·문자가 갑자기 안 되면 이 스위치가 켜져 있지 않은지(초록색) 확인하세요.',k:'비행기 전화 안됨 문자 안옴 통신'},
+{id:'i-s-wifi',n:'Wi-Fi',ic:'wifi',c:'#007aff',v:'우리집',sub:'연결된 와이파이 이름',s:'와이파이를 켜고, 연결할 곳을 고르고 비밀번호를 넣어요.',d:'오른쪽에 지금 연결된 와이파이 이름이 보여요. 처음 가는 곳의 와이파이도 여기서 연결해요.',st:[ISET,'\'Wi-Fi\'를 눌러요.','맨 위 스위치를 켜고, 아래 목록에서 연결할 이름을 눌러요.','비밀번호를 넣고 오른쪽 위 \'연결\'을 눌러요.'],t:'집 와이파이 비밀번호는 보통 인터넷 공유기 옆면이나 바닥에 적혀 있어요.',k:'와이파이 인터넷 비밀번호 연결 공유기'},
+{id:'i-s-bt',n:'Bluetooth',ic:'bt',c:'#007aff',v:'켬',sub:'이어폰 · 워치 · 자동차',s:'무선 이어폰, 워치, 자동차를 연결해요.',d:'처음 쓰는 블루투스 기기를 휴대폰과 짝지어요. 한 번 연결해 두면 다음부터는 저절로 연결돼요.',st:[ISET,'\'Bluetooth\'를 눌러요.','이어폰·자동차를 연결 준비 상태로 두면 아래 \'기타 기기\'에 이름이 나와요. 그 이름을 눌러요.'],t:'',k:'블루투스 이어폰 에어팟 자동차 워치 연결'},
+{id:'i-s-cell',n:'셀룰러',ic:'cell',c:'#34c759',sub:'셀룰러 데이터 · 앱별 사용량',s:'모바일 데이터를 켜고 끄고, 얼마나 썼는지 봐요.',d:'통신사 데이터를 쓸지 정하고, 어떤 앱이 데이터를 많이 썼는지 확인해요.',st:[ISET,'\'셀룰러\'를 눌러요.','맨 위 \'셀룰러 데이터\' 스위치를 켜거나 꺼요.','아래로 내리면 앱마다 데이터를 얼마나 썼는지 보이고, 스위치로 막을 수도 있어요.'],t:'',k:'데이터 요금제 사용량 lte 5g 모바일데이터 셀룰러'},
+{id:'i-s-hot',n:'개인용 핫스팟',ic:'link',c:'#34c759',v:'끔',sub:'다른 기기와 인터넷 나눠 쓰기',s:'내 휴대폰 인터넷을 노트북·태블릿과 나눠 써요.',d:'다른 기기가 내 휴대폰을 와이파이처럼 찾아 연결할 수 있게 해요.',st:[ISET,'\'개인용 핫스팟\'을 눌러요.','\'다른 사람의 연결 허용\'을 켜요.','아래 \'Wi-Fi 암호\'를 다른 기기에 넣으면 연결돼요.'],t:'내 요금제 데이터가 쓰이니 다 쓰면 꼭 끄세요.',k:'핫스팟 테더링 공유 노트북 나눠쓰기'},
+{id:'i-s-bat',n:'배터리',ic:'battery',c:'#34c759',sub:'저전력 모드 · 배터리 성능 상태',s:'배터리 남은 양과 저전력 모드를 확인해요.',d:'어떤 앱이 배터리를 많이 쓰는지, 배터리가 얼마나 낡았는지(성능 상태) 볼 수 있어요.',st:[ISET,'\'배터리\'를 눌러요.','\'저전력 모드\'를 켜면 배터리를 오래 써요.','\'배터리 성능 상태\'에서 \'최대 용량\'을 보면 배터리가 얼마나 낡았는지 알 수 있어요.'],t:'\'배터리 잔량(%)\'을 켜면 화면 맨 위 배터리 표시 안에 숫자가 보여요.',k:'배터리 충전 절전 빨리 닳아 저전력 퍼센트 교체'},
+{id:'i-s-general',n:'일반',ic:'general',c:'#8e8e93',sub:'정보 · 소프트웨어 업데이트 · 키보드',s:'휴대폰 정보, 업데이트, 키보드, 언어를 정해요.',d:'내 휴대폰 모델 이름 확인, 소프트웨어 업데이트, 키보드, 언어, 날짜·시간, 저장 공간 확인이 모두 여기 있어요.',st:[ISET,'\'일반\'을 눌러요.','\'정보\'(모델 이름), \'소프트웨어 업데이트\', \'키보드\', \'언어 및 지역\', \'iPhone 저장 공간\' 중 필요한 것을 눌러요.'],t:'업데이트는 와이파이에 연결하고 충전기를 꽂고 하세요. 내 전화번호는 \'연락처\' 앱 맨 위 내 이름을 누르면 보여요.',k:'일반 정보 모델 기종 무슨폰 업데이트 최신 버전 키보드 자판 천지인 언어 영어 시간 날짜 저장공간 용량 전화번호 내번호'},
+{id:'i-s-access',n:'손쉬운 사용',ic:'access',c:'#007aff',sub:'더 큰 텍스트 · 확대/축소 · 보조 접근',s:'잘 안 보이거나 안 들릴 때 도와주는 기능이에요.',d:'글자를 아주 크게 하거나, 화면을 확대하거나, 소리를 더 잘 들리게 하는 기능이 모여 있어요. 아이폰을 아주 단순한 화면으로 바꾸는 \'보조 접근\'도 여기 있어요.',st:[ISET,'\'손쉬운 사용\'을 눌러요.','\'디스플레이 및 텍스트 크기\' › \'더 큰 텍스트\'에서 글자를 더 크게 키워요.','\'확대/축소\', \'돋보기\', \'오디오 및 시각 요소\'(소리 보조) 등을 필요한 대로 켜요.'],t:'\'보조 접근\'을 켜면 큰 버튼 몇 개만 남는 단순한 화면이 돼요. 화면이 크게 바뀌니 자녀와 함께 설정해 보세요.',k:'잘안보여 잘안들려 확대 돋보기 청각 시력 큰글씨 보조접근 간편모드 단순'},
+{id:'i-s-siri',n:'Siri',ic:'mic',c:'#5856d6',sub:'말로 부탁하기',s:'말로 전화 걸기, 알람 맞추기 등을 시켜요.',d:'Siri를 부르거나 옆면 버튼을 길게 누른 뒤 말하면 전화를 걸고, 알람을 맞추고, 날씨를 알려 줘요. (기종에 따라 메뉴 이름이 \'Apple Intelligence 및 Siri\'로 보여요)',st:[ISET,'\'Siri\'를 눌러요.','말로 부르는 기능을 켜고, 화면 안내대로 내 목소리를 몇 번 들려줘요.'],t:'"딸에게 전화해 줘"처럼 평소 말하듯 부탁하면 돼요.',k:'시리 음성 말로 비서 전화걸기 알람'},
+{id:'i-s-camera',n:'카메라',ic:'camera',c:'#8e8e93',sub:'격자',s:'카메라 앱 설정을 바꿔요.',d:'사진을 반듯하게 찍도록 화면에 줄(격자)을 보이게 하는 등 카메라 앱 설정을 바꿔요.',st:[ISET,'\'카메라\'를 눌러요.','\'격자\' 스위치를 켜면 사진 찍을 때 가로세로 줄이 보여요.'],t:'',k:'카메라 사진 격자 줄'},
+{id:'i-s-cc',n:'제어 센터',ic:'general',c:'#8e8e93',sub:'앱 안에서도 열기',s:'제어 센터를 앱 안에서도 열 수 있게 해요.',d:'앱을 쓰는 중에도 제어 센터를 열 수 있게 할지 정해요. 버튼 추가는 제어 센터 화면에서 직접 해요.',st:[ISET,'\'제어 센터\'를 눌러요.','\'앱 내에서 접근\' 스위치를 켜 두면 어디서든 열 수 있어요.'],t:'',k:'제어센터 빠른설정 버튼'},
+{id:'i-s-display',n:'디스플레이 및 밝기',ic:'sun',c:'#007aff',sub:'텍스트 크기 · 볼드체 · 자동 잠금',s:'글자 크기, 화면 밝기, 꺼지는 시간을 정해요.',d:'화면에 관한 설정이에요. 라이트·다크 모드, 밝기, 글자 크기와 굵기, 화면이 저절로 꺼지는 시간을 여기서 바꿔요.',st:[ISET,'\'디스플레이 및 밝기\'를 눌러요.','\'텍스트 크기\'를 누르고 막대를 오른쪽으로 밀면 글자가 커져요. \'볼드체 텍스트\'를 켜면 글자가 굵어져요.','\'자동 잠금\'에서 화면이 꺼지는 시간을 길게 바꿀 수 있어요.'],t:'부모님께 가장 쓸모 있는 메뉴예요. 버튼과 그림까지 크게 하려면 아래쪽 \'디스플레이 확대/축소\'에서 \'더 큰 텍스트\'를 골라요.',k:'글자 글씨 크게 밝기 화면 다크 꺼짐 자동잠금 굵게 볼드'},
+{id:'i-s-home',n:'홈 화면 및 앱 보관함',ic:'apps',c:'#5856d6',sub:'새로 받은 앱 놓을 곳',s:'새로 받은 앱이 홈 화면에 보이게 할지 정해요.',d:'앱을 새로 받았을 때 홈 화면에 아이콘이 생기게 할지, 오른쪽 끝 \'앱 보관함\'에만 넣을지 정해요.',st:[ISET,'\'홈 화면 및 앱 보관함\'을 눌러요.','\'홈 화면에 추가\'를 골라 두면 새 앱이 홈 화면에 바로 보여요.'],t:'앱이 안 보이면 홈 화면을 오른쪽 끝까지 넘겨 \'앱 보관함\'에서 찾아보세요.',k:'앱 안보여 아이콘 없어 홈화면 앱보관함 사라짐 바탕화면'},
+{id:'i-s-search',n:'검색',ic:'search',c:'#8e8e93',sub:'홈 화면 검색',s:'홈 화면에서 앱·연락처를 찾는 검색을 정해요.',d:'홈 화면 가운데를 아래로 살짝 쓸어내리면 나오는 검색 창에서 무엇을 보여 줄지 정해요.',st:[ISET,'\'검색\'을 눌러요.','보여 주고 싶지 않은 항목을 꺼요.'],t:'앱을 못 찾겠으면 홈 화면 가운데를 아래로 살짝 쓸어내리고 앱 이름을 써 보세요.',k:'검색 찾기 앱찾기'},
+{id:'i-s-wall',n:'배경화면',ic:'wall',c:'#32ade6',sub:'손주 사진으로 바꾸기',s:'잠금화면과 홈 화면 사진을 바꿔요.',d:'잠금화면과 홈 화면 뒤에 보이는 사진을 손주 사진처럼 좋아하는 사진으로 바꿔요.',st:[ISET,'\'배경화면\'을 눌러요.','\'새로운 배경화면 추가\'를 누르고 \'사진\'에서 사진을 골라요.','오른쪽 위 \'추가\'를 누르고 \'배경화면 쌍으로 설정\'을 눌러요.'],t:'사진이 너무 복잡하면 아이콘 글자가 잘 안 보여요. 단순한 사진이 좋아요.',k:'바탕화면 배경 사진 손주 꾸미기 잠금화면'},
+{id:'i-s-noti',n:'알림',ic:'bell',c:'#ff3b30',sub:'앱별 알림 켜고 끄기',s:'어떤 앱이 알림을 보낼지 정해요.',d:'광고 알림이 너무 많이 오면 여기서 그 앱의 알림을 끌 수 있어요.',st:[ISET,'\'알림\'을 눌러요.','아래 앱 목록에서 알림을 끄고 싶은 앱을 누르고 \'알림 허용\' 스위치를 꺼요.'],t:'카카오톡·메시지·전화 알림은 끄지 마세요.',k:'광고 알림 끄기 시끄러움 띠링'},
+{id:'i-s-sound',n:'사운드 및 햅틱',ic:'sound',c:'#ff2d55',sub:'벨소리 · 음량 · 무음 모드',s:'벨소리, 소리 크기, 진동을 바꿔요.',d:'전화 벨소리 종류와 크기, 무음 모드, 진동을 정해요.',st:[ISET,'\'사운드 및 햅틱\'을 눌러요.','\'벨소리 및 알림 음량\' 막대를 오른쪽으로 밀면 벨소리가 커져요.','\'벨소리\'를 누르면 다른 소리로 바꿀 수 있어요.'],t:'\'버튼으로 변경\'을 켜 두면 옆면 소리 버튼으로 벨소리 크기도 바뀌어요.',k:'벨소리 음량 볼륨 진동 소리 무음 안들려'},
+{id:'i-s-focus',n:'집중 모드',ic:'dark',c:'#5856d6',sub:'방해 금지 · 수면',s:'잠잘 때나 모임 중에 전화·알림을 조용히 해요.',d:'\'방해 금지\', \'수면\' 같은 모드를 켤 시간과, 그때도 전화가 울려도 되는 사람을 정해요.',st:[ISET,'\'집중 모드\'를 눌러요.','\'방해 금지\'를 누르고 \'사람\'에서 전화가 울려도 되는 가족을 추가해요.','\'일정 추가\'로 매일 저절로 켜질 시간을 정할 수 있어요.'],t:'가족 전화는 꼭 울리도록 미리 넣어 두세요.',k:'방해금지 수면 조용 알림 전화 안울림 집중'},
+{id:'i-s-time',n:'스크린 타임',ic:'hourglass',c:'#5856d6',sub:'하루 사용 시간',s:'휴대폰을 하루에 얼마나 썼는지 보여 줘요.',d:'오늘 휴대폰을 얼마나 오래 봤는지, 어떤 앱을 많이 썼는지 확인해요.',st:[ISET,'\'스크린 타임\'을 눌러요.','맨 위에 오늘 쓴 시간이 보여요. 그래프를 누르면 앱마다 자세히 나와요.'],t:'',k:'사용시간 휴대폰 오래 스크린타임'},
+{id:'i-s-face',n:'Face ID 및 암호',ic:'face',c:'#34c759',sub:'얼굴 인식 · 잠금 암호',s:'화면 잠금 암호와 얼굴 인식을 정해요.',d:'휴대폰을 열 때 쓰는 암호(숫자)와 얼굴 인식을 정하거나 바꿔요. 홈 버튼이 있는 아이폰은 \'Touch ID 및 암호\'(지문)로 보여요.',st:[ISET,'\'Face ID 및 암호\'를 눌러요.','지금 쓰는 암호를 넣어요.','\'암호 변경\'을 누르면 새 암호로 바꿀 수 있어요.'],t:'잠금 암호는 꼭 따로 적어 두세요.',k:'비밀번호 암호 지문 얼굴 잠금 페이스아이디 터치아이디'},
+{id:'i-s-sos',n:'긴급 구조 요청',ic:'sos',c:'#ff3b30',sub:'긴급 전화 · 긴급 연락처',s:'위급할 때 도움을 요청하는 기능이에요.',d:'옆면 버튼과 소리 버튼을 함께 길게 누르거나 옆면 버튼을 빠르게 다섯 번 누르면, 긴급 번호로 전화하고 가족에게 내 위치를 알릴 수 있어요.',st:[ISET,'\'긴급 구조 요청\'을 눌러요.','\'길게 누른 후 놓아 통화\'와 \'5회 눌러 통화\'를 켜 두면 위급할 때 쓸 수 있어요.','아래쪽 긴급 연락처 안내를 눌러 가족을 추가해 두세요.'],t:'자녀와 함께 미리 설정해 두시면 안심이에요.',k:'응급 긴급 119 112 sos 위급 가족 구조'},
+{id:'i-s-priv',n:'개인정보 보호 및 보안',ic:'shield',c:'#007aff',sub:'위치 서비스 · 앱 권한',s:'위치 사용과 앱 권한을 관리해요.',d:'지도·택시 앱이 내 위치를 쓸 수 있게 하거나 막고, 앱이 사진·카메라·마이크를 쓰는 권한을 관리해요.',st:[ISET,'\'개인정보 보호 및 보안\'을 눌러요.','맨 위 \'위치 서비스\'를 눌러 켜거나, 앱마다 위치를 쓸지 정해요.','\'사진\', \'카메라\' 등을 누르면 어떤 앱이 쓰고 있는지 보여요.'],t:'지도에서 내 위치가 안 잡히면 \'위치 서비스\'가 켜져 있는지 보세요.',k:'gps 위치 지도 보안 개인정보 권한 내위치 길찾기'},
+{id:'i-s-wallet',n:'지갑 및 Apple Pay',ic:'wallet',c:'#1c1c1e',sub:'카드 등록 · 결제',s:'휴대폰으로 결제할 카드를 등록해요.',d:'신용카드를 등록해 두면 가게 단말기에 휴대폰을 대서 결제할 수 있어요. (애플페이를 받는 카드사·가게만)',st:[ISET,'\'지갑 및 Apple Pay\'를 눌러요.','\'카드 추가\'를 누르고 화면 안내대로 카드를 비추거나 번호를 넣어요.'],t:'결제할 때는 옆면 버튼을 두 번 빠르게 누르고 얼굴을 보여 준 뒤 단말기에 대요.',k:'애플페이 결제 카드 지갑'},
+{id:'i-s-apps',n:'앱',ic:'apps',c:'#5856d6',sub:'앱마다 설정',s:'앱마다 설정을 바꿔요.',d:'카카오톡·전화·메시지 같은 각 앱의 알림, 권한 등을 앱 이름을 눌러 바꿔요.',st:[ISET,'맨 아래 \'앱\'을 눌러요.','바꾸고 싶은 앱 이름을 눌러요.'],t:'앱을 지우려면 홈 화면에서 앱 아이콘을 길게 누르고 \'앱 제거\' › \'앱 삭제\'를 눌러요. 모르는 앱은 지우기 전에 자녀에게 물어보세요.',k:'앱 삭제 지우기 어플 권한'}
+];
+IQ.forEach(x=>x.src='q');IS.forEach(x=>x.src='s');
+
+// 휴대폰 종류별 묶음. cut: 설정 앱 첫 화면을 흰 묶음으로 나누는 위치
+const DEVS={
+g:{name:'갤럭시',Q,S,ALL,quick:'빠른 설정창',fav0:['d-font','d-timeout','s-ring'],favKey:'gfav',cut:[2,6,10,14,18,23],
+  foot:'갤럭시 기종과 소프트웨어(One UI) 버전에 따라 아이콘 모양·색·이름·위치가 조금 다를 수 있어요. 비슷하게 생긴 것을 찾아 보세요.'},
+i:{name:'아이폰',Q:IQ,S:IS,ALL:[...IQ,...IS],quick:'제어 센터',fav0:['i-s-display','i-s-access','i-s-sound'],favKey:'gfav-i',cut:[6,15,19,22,23],
+  foot:'아이폰 기종과 소프트웨어(iOS) 버전에 따라 아이콘 모양·색·이름·위치가 조금 다를 수 있어요. 비슷하게 생긴 것을 찾아 보세요.'}
+};
+let D=DEVS.g;
+const where=x=>x.src==='q'?D.quick:x.p?`설정 앱 › ${x.p.n}`:'설정 앱';
 const $=s=>document.querySelector(s);
-const st={tab:'q',view:'phone',q:'',menu:null,scroll:0,open:new Set()};
+const st={tab:'q',view:'phone',q:'',menu:null,scroll:0,open:new Set(),dev:'g'};
 try{const z=localStorage.getItem('gz');if(z)setZ(z)}catch(e){}
 function setZ(z){document.documentElement.style.setProperty('--z',z);document.querySelectorAll('.zoom button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===String(z)));try{localStorage.setItem('gz',z)}catch(e){}}
 if(!getComputedStyle(document.documentElement).getPropertyValue('--z').trim()||!document.querySelector('.zoom [aria-pressed=true]'))setZ('1');
@@ -497,6 +643,7 @@ const card=(x,badge)=>`<button class="card" data-id="${x.id}">${ico(x,'off')}<di
 const tileName=x=>x.n.replace(/ \(.*\)/,'').replace('소리 · 진동 · 무음','소리').replace('비행기 탑승 모드','비행기 탑승 모드');
 
 function quickPhone(){
+  if(st.dev==='i')return ccPhone();
   const tiles=Q.filter(x=>!['bright','edit'].includes(x.id));
   return `<div class="wrap"><div class="phone"><div class="screen">
   <div class="sbar"><span>12:45</span><span class="cam"></span><span>100%</span></div>
@@ -514,9 +661,36 @@ function quickPhone(){
     ${gItem(ico({ic:'pencil'}),'내 휴대폰에 없는 그림이 있으면','연필 모양을 누르면 숨어 있는 그림을 꺼낼 수 있어요.')}
   </ul></div></div>`;
 }
+// 아이폰 제어 센터 (실제처럼 그림만 있고 이름은 없어요. 이름은 aria-label로)
+function ccPhone(){
+  const x=id=>IQ.find(y=>y.id===id);
+  const b=(id,cls='')=>{const q=x(id);return `<button class="cc-b ${q.on?'on':''} ${cls}" data-id="${q.id}" aria-label="${q.n}" title="${q.n}" ${q.oc?`style="--oc:${q.oc}"`:''}>${svg(q.ic)}</button>`};
+  const sl=(id,lv)=>{const q=x(id);return `<button class="cc-sl" data-id="${q.id}" aria-label="${q.n}" title="${q.n}" style="--lv:${lv}"><span class="fill"></span>${svg(q.ic)}</button>`};
+  return `<div class="wrap"><div class="phone ios"><div class="screen cc">
+  <div class="sbar"><span>SKT</span><span class="cam"></span><span>100%</span></div>
+  <div class="ccw">
+    <div class="cc-top">${b('i-edit')}${b('i-power')}</div>
+    <div class="cc-grid">
+      <div class="cc-mod conn">${['i-plane','i-cell','i-wifi','i-bt'].map(id=>b(id,id==='i-wifi'?'tap':'')).join('')}</div>
+      <button class="cc-mod music" data-id="i-music" aria-label="재생 중 (음악·동영상)">${svg('music')}<span>재생 중이 아님</span><span class="ctl">${svg('prev')}${svg('play')}${svg('next')}</span></button>
+      ${b('i-orient')}${b('i-mirror')}${sl('i-bright','62%')}${sl('i-vol','40%')}
+      <button class="cc-mod focus" data-id="i-focus"><span class="fi">${svg('dark')}</span>집중 모드</button>
+      ${b('i-torch')}${b('i-timer')}${b('i-calc')}${b('i-camera')}
+    </div>
+    <p class="cc-more">길게 누르거나 ＋로 추가하면 보이는 버튼</p>
+    <div class="cc-grid">${['i-airdrop','i-hotspot','i-silent','i-saver','i-dark','i-text','i-mag','i-rec','i-qr'].map(id=>b(id)).join('')}</div>
+  </div></div></div>
+  <div class="side">${hint()}
+  <ul class="guide">
+    ${gItem(ico({ic:'tap'}),'그림을 눌러 보세요','내 휴대폰과 똑같이 생긴 그림을 찾아 눌러 보세요. 무엇인지, 어떻게 쓰는지 크게 알려 드려요.')}
+    ${gItem('<span class="ic" style="background:linear-gradient(90deg,#0a84ff 50%,#5b6070 50%)"></span>','색깔을 보면 켜졌는지 알 수 있어요','<span class="dot" style="background:#0a84ff"></span>와이파이·블루투스는 파란색<br><span class="dot" style="background:#30d158"></span>셀룰러 데이터는 초록색<br><span class="dot" style="background:#ff9f0a"></span>비행기 모드는 주황색이면 켜져 있어요<br><span class="dot" style="background:#5b6070"></span>어두운 회색이면 꺼져 있어요')}
+    ${gItem(ico({ic:'info'}),'그림 밑에 이름이 없어요','아이폰 제어 센터는 그림만 보여요. 여기서 그림을 누르면 이름과 쓰는 법이 나와요. 실제 휴대폰에서는 그림을 길게 누르면 버튼이 더 나와요.')}
+    ${gItem(ico({ic:'plusc'}),'내 휴대폰에 없는 그림이 있으면','왼쪽 위 ＋ 모양을 누르면 버튼을 더 넣을 수 있어요.')}
+  </ul></div></div>`;
+}
 const sbar=`<div class="sbar"><span>12:45</span><span class="cam"></span><span>100%</span></div>`;
 function subPhone(){
-  const m=S.find(x=>x.id===st.menu);
+  const m=D.S.find(x=>x.id===st.menu);
   return `<div class="wrap"><div class="phone"><div class="screen">${sbar}
   <div class="st"><div class="sub-top"><button class="back" data-act="back" aria-label="설정으로 돌아가기">${svg('back')}</button><h3>${m.n}</h3></div>
     <div class="grp">${m.kids.map(k=>`<button class="row plain" data-id="${k.id}"><span><b>${k.n}</b><small>${k.sub}</small></span></button>`).join('')}</div>
@@ -532,25 +706,35 @@ function subPhone(){
 function setPhone(){
   if(st.menu)return subPhone();
   // 실제 설정 앱 묶음처럼 나누기
-  const main=S.filter(x=>!x.g),cut=[2,6,10,14,18,23];let blocks=[],a=0;cut.forEach(c=>{blocks.push(main.slice(a,c));a=c});blocks.push(main.slice(a));
-  const row=x=>`<button class="row" ${x.kids?`data-go="${x.id}"`:`data-id="${x.id}"`}>${ico(x)}<span><b>${x.n}</b><small>${x.sub}</small></span>${x.kids?'<span class="chev" aria-hidden="true">›</span>':''}</button>`;
-  return `<div class="wrap"><div class="phone"><div class="screen">${sbar}
+  const ios=st.dev==='i',prof=D.S.find(x=>x.prof);
+  const main=D.S.filter(x=>!x.g&&!x.prof);let blocks=[],a=0;D.cut.forEach(c=>{blocks.push(main.slice(a,c));a=c});blocks.push(main.slice(a));
+  const chev='<span class="chev" aria-hidden="true">›</span>';
+  const row=ios
+   ?x=>`<button class="row" data-id="${x.id}">${ico(x)}<span><b>${x.n}</b></span>${x.sw?'<span class="sw" aria-hidden="true"></span>':(x.v?`<span class="rv">${x.v}</span>`:'')+chev}</button>`
+   :x=>`<button class="row" ${x.kids?`data-go="${x.id}"`:`data-id="${x.id}"`}>${ico(x)}<span><b>${x.n}</b><small>${x.sub}</small></span>${x.kids?chev:''}</button>`;
+  const top=ios
+   ?`<div class="ios-sch" aria-hidden="true">${svg('search')}검색</div>
+    <button class="prof" data-id="${prof.id}"><span class="av"></span><span><b style="font-size:19px">내 이름</b><small style="display:block;color:#777;font-size:13px">Apple 계정, iCloud 등</small></span>${chev}</button>`
+   :`<div class="prof"><span class="av"></span><span><b>삼성 계정</b><small style="display:block;color:#777;font-size:13px">내 이름이 보여요</small></span></div>`;
+  return `<div class="wrap"><div class="phone ${ios?'ios':''}"><div class="screen">${sbar}
   <div class="st"><h3>설정</h3>
-    <div class="prof"><span class="av"></span><span><b>삼성 계정</b><small style="display:block;color:#777;font-size:13px">내 이름이 보여요</small></span></div>
+    ${top}
     ${blocks.filter(b=>b.length).map(b=>`<div class="grp">${b.map(row).join('')}</div>`).join('')}
   </div></div></div>
   <div class="side">${hint()}
   <ul class="guide">
     ${gItem(ico({ic:'swipe'}),'그림 안을 위아래로 밀어 보세요','휴대폰 그림 안을 손가락으로 밀면 아래쪽 메뉴도 다 볼 수 있어요.')}
-    ${gItem('<span class="ic chev-ic" aria-hidden="true">›</span>','궁금한 메뉴를 눌러 보세요','실제 휴대폰처럼 안쪽 화면이 나와요. 거기서 궁금한 항목을 누르면 크게 알려 드려요.')}
+    ${ios
+     ?gItem(ico({ic:'tap'}),'궁금한 메뉴를 눌러 보세요','무엇인지, 그 메뉴 안에서 무엇을 누르면 되는지 차례대로 크게 알려 드려요.')
+      +gItem(ico({ic:'person'}),'맨 위 내 이름','누르면 Apple 계정과 iCloud(사진·연락처 저장)를 관리해요.')
+     :gItem('<span class="ic chev-ic" aria-hidden="true">›</span>','궁금한 메뉴를 눌러 보세요','실제 휴대폰처럼 안쪽 화면이 나와요. 거기서 궁금한 항목을 누르면 크게 알려 드려요.')}
   </ul></div></div>`;
 }
-// 자주 찾는 메뉴: 기본 3개 + 설명 창의 별표로 넣고 빼기 (이 기기에만 저장)
-const FAV0=['d-font','d-timeout','s-ring'];
-let favIds=null;try{favIds=JSON.parse(localStorage.getItem('gfav'))}catch(e){}
-if(!Array.isArray(favIds))favIds=FAV0.slice();
-const saveFav=()=>{try{localStorage.setItem('gfav',JSON.stringify(favIds))}catch(e){}};
-const favs=()=>{const xs=favIds.map(id=>ALL.find(x=>x.id===id)).filter(Boolean);
+// 자주 찾는 메뉴: 기본 3개 + 설명 창의 별표로 넣고 빼기 (이 기기에만, 휴대폰 종류별로 따로 저장)
+let favIds=[];
+const loadFav=()=>{let f=null;try{f=JSON.parse(localStorage.getItem(D.favKey))}catch(e){}return Array.isArray(f)?f:D.fav0.slice()};
+const saveFav=()=>{try{localStorage.setItem(D.favKey,JSON.stringify(favIds))}catch(e){}};
+const favs=()=>{const xs=favIds.map(id=>D.ALL.find(x=>x.id===id)).filter(Boolean);
   return `<section class="favs" aria-labelledby="favT"><h2 id="favT">${svg('star')}자주 찾는 메뉴</h2><p class="fav-help">설명 창에서 <b>☆ 자주 찾는 메뉴에 넣기</b>를 누르면 여기에 들어와요.</p>${xs.length?`<div class="chips">${xs.map(x=>`<button class="chip" data-id="${x.id}">${ico(x)}<span>${x.n}</span></button>`).join('')}</div>`:''}</section>`};
 // 목록 보기: 안쪽 메뉴가 있는 항목은 눌러서 아래로 펼쳐요
 const acc=m=>{const on=st.open.has(m.id);return `<div class="acc">
@@ -563,26 +747,29 @@ function list(arr){
   return `<div class="list">${arr.map(x=>card(x)).join('')}</div>`;
 }
 const gItem=(icon,title,body)=>`<li>${icon}<div><b>${title}</b><p>${body}</p></div></li>`;
-const hint=()=>st.tab==='q'
+const hint=()=>st.dev==='i'?(st.tab==='q'
+ ?`<div class="hint">${ico({ic:'swipe'})}<div><h2>휴대폰 오른쪽 위를 쓸어내리면 나오는 화면이에요</h2><p><b>여는 법</b> · 화면 <b>오른쪽 위 모서리</b>(배터리 표시 쪽)에 손가락을 대고 아래로 쓸어내려요. 아래쪽에 <b>동그란 홈 버튼</b>이 있는 아이폰은 화면 <b>맨 아래에서 위로</b> 쓸어올려요.</p></div></div>`
+ :`<div class="hint">${ico({ic:'general',c:'#8e8e93'})}<div><h2>회색 톱니바퀴 모양 ‘설정’ 앱을 열면 나오는 화면이에요</h2><p><b>여는 법</b> · 홈 화면에서 <b>회색 톱니바퀴 모양 ‘설정’</b>을 눌러요. 안 보이면 홈 화면 가운데를 아래로 살짝 쓸어내리고 ‘설정’이라고 써서 찾아요.</p></div></div>`)
+ :st.tab==='q'
  ?`<div class="hint">${ico({ic:'swipe'})}<div><h2>휴대폰 맨 위를 쓸어내리면 나오는 화면이에요</h2><p><b>여는 법</b> · 화면 <b>오른쪽 위</b>에 손가락을 대고 아래로 쓸어내려요. 조금만 나오면 한 번 더 쓸어내리세요.</p></div></div>`
  :`<div class="hint">${ico({ic:'general',c:'#888'})}<div><h2>톱니바퀴 모양 ‘설정’ 앱을 열면 나오는 화면이에요</h2><p><b>여는 법</b> · 앱 화면에서 <b>톱니바퀴 모양 ‘설정’</b>을 눌러요. 빠른 설정창 오른쪽 위 톱니바퀴를 눌러도 열려요.</p></div></div>`;
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 function render(){
   const o=$('#out');
   if(st.q){
-    const q=norm(st.q);const r=ALL.filter(x=>!x.g&&norm(x.n+x.s+x.k+(x.sub||'')+x.d).includes(q));
+    const q=norm(st.q);const r=D.ALL.filter(x=>!x.g&&norm(x.n+x.s+x.k+(x.sub||'')+x.d).includes(q));
     o.innerHTML=`<h2 style="font-size:calc(24px*var(--z));margin:18px 0 12px">‘${esc(st.q)}’ 찾은 결과 ${r.length}개</h2>`+(r.length?`<div class="list">${r.map(x=>card(x,1)).join('')}</div>`:`<div class="empty">찾는 기능이 없어요.<br>‘소리’, ‘글자’, ‘사진’, ‘인터넷’처럼 짧게 써 보세요.</div>`);
     return;
   }
-  o.innerHTML=(st.tab==='s'?favs():'')+(st.view==='phone'?(st.tab==='q'?quickPhone():setPhone()):hint()+list(st.tab==='q'?Q:S));
+  o.innerHTML=(st.tab==='s'?favs():'')+(st.view==='phone'?(st.tab==='q'?quickPhone():setPhone()):hint()+list(st.tab==='q'?D.Q:D.S));
 }
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur=null,lastFocus=null;
-function seq(x){return x.p?x.p.kids:x.src==='q'?Q:S}
+function seq(x){return x.p?x.p.kids:x.src==='q'?D.Q:D.S}
 function open(id){
-  const x=ALL.find(y=>y.id===id);if(!x)return;cur=x;
+  const x=D.ALL.find(y=>y.id===id);if(!x)return;cur=x;
   const arr=seq(x),i=arr.indexOf(x);
-  $('#sheet').innerHTML=`<div class="sh-head">${ico(x)}<div><h2 id="shT">${x.n}</h2><p>${x.p?where(x):x.src==='q'?'빠른 설정창':'설정 앱'+(x.sub?' · '+x.sub:'')}</p></div></div>
+  $('#sheet').innerHTML=`<div class="sh-head">${ico(x)}<div><h2 id="shT">${x.n}</h2><p>${x.p?where(x):x.src==='q'?D.quick:'설정 앱'+(x.sub?' · '+x.sub:'')}</p></div></div>
   ${x.src==='s'?`<button class="star" id="star" aria-pressed="false">${svg('star')}<span></span></button>`:''}
   <p class="what"><b>${x.s}</b><br>${x.d}</p>
   <h3>이렇게 해요</h3><ol class="steps">${x.st.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
@@ -614,7 +801,25 @@ $('#t-quick').onclick=()=>tab('q');$('#t-set').onclick=()=>tab('s');
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;document.querySelectorAll('.views button').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
 $('#q').addEventListener('input',e=>{st.q=e.target.value.trim();$('#qx').style.display=st.q?'block':'none';render()});
 $('#qx').onclick=()=>{$('#q').value='';st.q='';$('#qx').style.display='none';render();$('#q').focus()};
-render();
+// 휴대폰 종류: 주소의 ?기기=아이폰 > 지난번 고른 것 > 갤럭시
+function readDev(){
+  try{const p=new URLSearchParams(location.search),v=(p.get('기기')||p.get('device')||'').trim().toLowerCase();
+    if(['아이폰','iphone','ios','i'].includes(v))return 'i';if(['갤럭시','galaxy','android','g'].includes(v))return 'g'}catch(e){}
+  try{const s=localStorage.getItem('gdev');if(s==='i'||s==='g')return s}catch(e){}
+  return 'g';
+}
+function setDev(d,byUser){
+  st.dev=d;D=DEVS[d];st.menu=null;st.open.clear();favIds=loadFav();
+  document.querySelectorAll('.devs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+  $('#devName').textContent=D.name;document.title=`부모님 ${D.name} 안내서`;
+  $('#t-quick').textContent=D.quick;$('#foot').textContent=D.foot;
+  try{localStorage.setItem('gdev',d)}catch(e){}
+  // 직접 고르면 주소도 맞춰 바꿔서, 그대로 복사해 보내면 같은 화면이 열려요
+  if(byUser)try{const u=new URL(location.href);u.searchParams.delete('device');d==='i'?u.searchParams.set('기기','아이폰'):u.searchParams.delete('기기');history.replaceState(null,'',u)}catch(e){}
+  render();
+}
+document.querySelectorAll('.devs button').forEach(b=>b.onclick=()=>{if(b.dataset.d!==st.dev)setDev(b.dataset.d,true)});
+setDev(readDev(),false);
 }
 </script>
 </body>
